@@ -32,8 +32,8 @@ const NAV_ITEMS = ['home', 'about', 'skills', 'experience', 'contact'];
 
 const AUTOMATION_SKILLS = [
   { name: 'Playwright', level: 75, bar: 'bg-accent' },
-  { name: 'Postman', level: 60, bar: 'bg-emerald-400' },
-  { name: 'SQL', level: 50, bar: 'bg-amber-400' },
+  { name: 'Postman', level: 60, bar: 'bg-accent-soft' },
+  { name: 'SQL', level: 50, bar: 'bg-accent-dim' },
 ];
 
 const TOOLS = [
@@ -59,17 +59,17 @@ const VALUES = [
 
 function SectionHeader({ index, label, title, description }) {
   return (
-    <div className="mb-12 flex flex-col gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
+    <div className="mb-14 flex flex-col gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
       <div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-accent">
-          <span className="text-white/30">{index}</span> — {label}
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+          <span className="text-white/55">{index}</span> — {label}
         </p>
         <h2 className="mt-3 text-balance font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">
           {title}
         </h2>
       </div>
       {description && (
-        <p className="max-w-sm text-sm leading-relaxed text-white/45 md:text-right">{description}</p>
+        <p className="max-w-md text-sm leading-relaxed text-white/65 md:text-right">{description}</p>
       )}
     </div>
   );
@@ -145,7 +145,7 @@ export function ContactSection() {
         <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="space-y-4">
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-              <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
+              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
                 {t.contact.details}
               </p>
 
@@ -158,12 +158,12 @@ export function ContactSection() {
                     <Mail size={18} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-xs text-white/40">{t.contact.email}</span>
+                    <span className="block text-xs font-medium text-white/60">{t.contact.email}</span>
                     <span className="block truncate text-sm text-white">shaiffinay07@gmail.com</span>
                   </span>
                   <ArrowUpRight
                     size={16}
-                    className="ml-auto flex-shrink-0 text-white/25 transition group-hover:text-accent"
+                    className="ml-auto flex-shrink-0 text-white/45 transition group-hover:text-accent"
                   />
                 </a>
 
@@ -175,12 +175,12 @@ export function ContactSection() {
                     <Phone size={18} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-xs text-white/40">{t.contact.phone}</span>
+                    <span className="block text-xs font-medium text-white/60">{t.contact.phone}</span>
                     <span className="block text-sm text-white">+261 34 96 349 74</span>
                   </span>
                   <ArrowUpRight
                     size={16}
-                    className="ml-auto flex-shrink-0 text-white/25 transition group-hover:text-emerald-300"
+                    className="ml-auto flex-shrink-0 text-white/45 transition group-hover:text-emerald-300"
                   />
                 </a>
 
@@ -189,7 +189,7 @@ export function ContactSection() {
                     <MapPin size={18} />
                   </span>
                   <span>
-                    <span className="block text-xs text-white/40">{t.contact.location}</span>
+                    <span className="block text-xs font-medium text-white/60">{t.contact.location}</span>
                     <span className="block text-sm text-white">Antananarivo, Madagascar</span>
                   </span>
                 </div>
@@ -204,7 +204,7 @@ export function ContactSection() {
                   </span>
                   <span>
                     <span className="block text-sm font-medium text-white">{t.contact.downloadCV}</span>
-                    <span className="block text-xs text-white/45">{t.contact.pdf}</span>
+                    <span className="block text-xs text-white/60">{t.contact.pdf}</span>
                   </span>
                   <Download size={16} className="ml-auto flex-shrink-0 text-accent" />
                 </a>
@@ -212,7 +212,7 @@ export function ContactSection() {
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-              <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
+              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
                 {t.contact.social}
               </p>
               <div className="grid grid-cols-2 gap-3">
@@ -243,7 +243,7 @@ export function ContactSection() {
               </span>
               <div>
                 <p className="text-sm font-medium text-white">{t.contact.open}</p>
-                <p className="mt-1 text-sm leading-relaxed text-white/50">
+                <p className="mt-1 text-sm leading-relaxed text-white/65">
                   {t.contact.openDesc}
                 </p>
               </div>
@@ -252,7 +252,7 @@ export function ContactSection() {
 
           <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
             <h3 className="font-display text-xl font-semibold text-white">{t.contact.sendTitle}</h3>
-            <p className="mt-2 text-sm text-white/45">{t.contact.reply}</p>
+            <p className="mt-2 text-sm text-white/65">{t.contact.reply}</p>
 
             {isSubmitted ? (
               <div className="flex flex-col items-center justify-center py-16 text-center">
@@ -260,7 +260,7 @@ export function ContactSection() {
                   <CheckCircle2 size={26} />
                 </div>
                 <h4 className="mt-5 font-display text-lg font-semibold text-white">{t.contact.sent}</h4>
-                <p className="mt-2 text-sm text-white/50">
+                <p className="mt-2 text-sm text-white/65">
                   {t.contact.sentDesc}
                 </p>
               </div>
@@ -270,7 +270,7 @@ export function ContactSection() {
                   <AlertCircle size={26} />
                 </div>
                 <h4 className="mt-5 font-display text-lg font-semibold text-white">{t.contact.error}</h4>
-                <p className="mt-2 text-sm text-white/50">
+                <p className="mt-2 text-sm text-white/65">
                   {t.contact.errorDesc}
                 </p>
                 <button
@@ -284,7 +284,7 @@ export function ContactSection() {
               <form onSubmit={handleSubmit} className="mt-7 space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="nom" className="mb-2 block text-xs font-medium text-white/50">
+                    <label htmlFor="nom" className="mb-2 block text-xs font-medium text-white/70">
                       {t.contact.form.name}
                     </label>
                     <input
@@ -295,11 +295,11 @@ export function ContactSection() {
                       onChange={handleChange}
                       required
                       placeholder={t.contact.form.namePlaceholder}
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/25 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40"
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="mb-2 block text-xs font-medium text-white/50">
+                    <label htmlFor="email" className="mb-2 block text-xs font-medium text-white/70">
                       Email *
                     </label>
                     <input
@@ -310,13 +310,13 @@ export function ContactSection() {
                       onChange={handleChange}
                       required
                       placeholder="vous@email.com"
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/25 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="sujet" className="mb-2 block text-xs font-medium text-white/50">
+                  <label htmlFor="sujet" className="mb-2 block text-xs font-medium text-white/70">
                     {t.contact.form.subject}
                   </label>
                   <input
@@ -327,12 +327,12 @@ export function ContactSection() {
                     onChange={handleChange}
                     required
                     placeholder={t.contact.form.subjectPlaceholder}
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/25 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="mb-2 block text-xs font-medium text-white/50">
+                  <label htmlFor="message" className="mb-2 block text-xs font-medium text-white/70">
                     Message *
                   </label>
                   <textarea
@@ -343,7 +343,7 @@ export function ContactSection() {
                     required
                     rows={6}
                     placeholder={t.contact.form.messagePlaceholder}
-                    className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/25 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40"
+                    className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40"
                   />
                 </div>
 
@@ -425,9 +425,8 @@ function Portfolio() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-ink-950 font-sans text-white antialiased">
       <div className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute -top-48 left-1/2 h-[560px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(138,164,255,0.16),transparent_65%)] blur-2xl" />
-        <div className="absolute top-1/3 -right-40 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.1),transparent_65%)] blur-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.022)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.022)_1px,transparent_1px)] bg-[length:76px_76px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_80%)]" />
+        <div className="absolute -top-48 left-1/2 h-[560px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(138,164,255,0.14),transparent_65%)] blur-2xl" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[length:76px_76px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
       </div>
 
       <header
@@ -439,7 +438,7 @@ function Portfolio() {
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <button onClick={() => scrollToSection('home')} className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-lg border border-accent/30 bg-accent/10 font-mono text-[11px] font-semibold text-accent">
+            <span className="grid h-8 w-8 place-items-center rounded-lg border border-accent/30 bg-accent/10 font-display text-[11px] font-bold text-accent">
               NS
             </span>
             <span className="font-display text-sm font-semibold tracking-wide text-white">
@@ -453,7 +452,7 @@ function Portfolio() {
                 key={item}
                 onClick={() => scrollToSection(item)}
                 className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
-                  activeSection === item ? 'text-white' : 'text-white/45 hover:text-white/80'
+                  activeSection === item ? 'text-white' : 'text-white/60 hover:text-white'
                 }`}
               >
                 {t.nav[item]}
@@ -492,11 +491,11 @@ function Portfolio() {
                   key={item}
                   onClick={() => scrollToSection(item)}
                   className={`flex items-center justify-between border-b border-white/5 py-3 text-left text-sm last:border-0 ${
-                    activeSection === item ? 'text-accent' : 'text-white/60'
+                    activeSection === item ? 'text-accent' : 'text-white/75'
                   }`}
                 >
                   {t.nav[item]}
-                  <ArrowUpRight size={15} className="text-white/25" />
+                  <ArrowUpRight size={15} className="text-white/45" />
                 </button>
               ))}
             </div>
@@ -511,22 +510,22 @@ function Portfolio() {
               <div className="animate-fade-up">
                 <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/55">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">
                     {t.hero.availability}
                   </span>
                 </div>
 
-                <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.3em] text-accent">
+                <p className="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                   {t.hero.role}
                 </p>
 
                 <h1 className="mt-4 font-display text-5xl font-semibold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
                   NAY
                   <br />
-                  <span className="text-white/85">Shaiffi.</span>
+                  <span className="text-white">Shaiffi.</span>
                 </h1>
 
-                <p className="mt-7 max-w-xl text-balance text-base leading-relaxed text-white/55 sm:text-lg">
+                <p className="mt-7 max-w-xl text-balance text-base leading-relaxed text-white/70 sm:text-lg">
                   {t.hero.introLead}
                   <span className="text-white">{t.hero.introHighlight}</span>
                   {t.hero.introMiddle}
@@ -560,7 +559,7 @@ function Portfolio() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="text-white/40 transition hover:text-white"
+                    className="text-white/55 transition hover:text-white"
                   >
                     <Github size={19} />
                   </a>
@@ -569,14 +568,10 @@ function Portfolio() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="text-white/40 transition hover:text-white"
+                    className="text-white/55 transition hover:text-white"
                   >
                     <Linkedin size={19} />
                   </a>
-                  <span className="h-px w-8 bg-white/15" />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">
-                    {t.hero.location}
-                  </span>
                 </div>
               </div>
 
@@ -584,9 +579,6 @@ function Portfolio() {
                 className="relative mx-auto w-full max-w-sm animate-fade-up lg:mx-0 lg:ml-auto"
                 style={{ animationDelay: '120ms' }}
               >
-                <div className="absolute -left-3 -top-3 h-24 w-24 rounded-2xl border border-accent/20" />
-                <div className="absolute -bottom-3 -right-3 h-24 w-24 rounded-2xl border border-white/10" />
-
                 <div className="relative rounded-[1.75rem] border border-white/10 bg-ink-850 p-2 shadow-[0_40px_90px_-45px_rgba(0,0,0,0.95)]">
                   <div className="relative overflow-hidden rounded-[1.35rem]">
                     <img
@@ -599,7 +591,7 @@ function Portfolio() {
                     <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/10 to-transparent" />
                     <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-xl border border-white/10 bg-ink-950/70 px-4 py-3 backdrop-blur-md">
                       <div>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
                           {t.hero.basedIn}
                         </p>
                         <p className="mt-0.5 text-sm text-white">{t.hero.location}</p>
@@ -619,10 +611,10 @@ function Portfolio() {
                 { label: t.hero.stats.base, value: t.hero.stats.baseValue },
               ].map((item) => (
                 <div key={item.label} className="bg-ink-950 px-5 py-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
                     {item.label}
                   </p>
-                  <p className="mt-1.5 text-sm font-medium text-white/80">{item.value}</p>
+                  <p className="mt-1.5 text-[15px] font-semibold text-white">{item.value}</p>
                 </div>
               ))}
             </div>
@@ -639,7 +631,7 @@ function Portfolio() {
             />
 
             <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-              <div className="space-y-5 text-[15px] leading-relaxed text-white/55 md:text-base">
+              <div className="space-y-5 text-[15px] leading-relaxed text-white/70 md:text-base">
                 <p>
                   {t.about.p1Lead}
                   <span className="font-medium text-white">{t.about.p1Highlight}</span>
@@ -654,14 +646,14 @@ function Portfolio() {
               </div>
 
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
                   {t.about.profile}
                 </p>
                 <dl className="mt-5 divide-y divide-white/10">
                   {t.about.rows.map((row) => (
                     <div key={row.label} className="flex items-start justify-between gap-6 py-3 first:pt-0 last:pb-0">
-                      <dt className="text-xs text-white/40">{row.label}</dt>
-                      <dd className="text-right text-sm text-white/80">{row.value}</dd>
+                      <dt className="text-xs font-medium text-white/60">{row.label}</dt>
+                      <dd className="text-right text-sm text-white/90">{row.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -682,7 +674,7 @@ function Portfolio() {
                     <h3 className="mt-4 font-display text-base font-semibold text-white">
                       {value.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/50">{value.desc}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-white/65">{value.desc}</p>
                   </div>
                 );
               })}
@@ -709,7 +701,7 @@ function Portfolio() {
                 </div>
                 <ul className="mt-6 space-y-3">
                   {t.skills.manualItems.map((skill) => (
-                    <li key={skill} className="flex items-start gap-3 text-sm text-white/55">
+                    <li key={skill} className="flex items-start gap-3 text-sm text-white/70">
                       <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-accent" />
                       {skill}
                     </li>
@@ -729,7 +721,7 @@ function Portfolio() {
                     <div key={tool.name}>
                       <div className="mb-2 flex items-center justify-between text-xs">
                         <span className="text-white/70">{tool.name}</span>
-                        <span className="font-mono text-white/35">{tool.level}%</span>
+                        <span className="font-semibold text-white/60">{tool.level}%</span>
                       </div>
                       <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
                         <div
@@ -753,7 +745,7 @@ function Portfolio() {
                   {TOOLS.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white/55 transition hover:border-white/25 hover:text-white"
+                      className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white/70 transition hover:border-white/25 hover:text-white"
                     >
                       {tech}
                     </span>
@@ -780,7 +772,7 @@ function Portfolio() {
                   className="group grid gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition hover:border-white/20 hover:bg-white/[0.04] md:grid-cols-[190px_1fr] md:p-8"
                 >
                   <div className="flex items-start justify-between gap-3 md:flex-col md:justify-start">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/40">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/60">
                       {exp.period}
                     </span>
                     {exp.current && (
@@ -798,13 +790,13 @@ function Portfolio() {
                         <p className="mt-1 text-sm text-accent">{exp.company}</p>
                       </div>
                       {exp.location && (
-                        <span className="hidden font-mono text-[11px] uppercase tracking-[0.12em] text-white/30 md:block">
+                        <span className="hidden text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55 md:block">
                           {exp.location}
                         </span>
                       )}
                     </div>
 
-                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/55">
+                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70">
                       {exp.description}
                     </p>
 
@@ -812,7 +804,7 @@ function Portfolio() {
                       {exp.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-white/55"
+                          className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-white/70"
                         >
                           {tag}
                         </span>
@@ -831,7 +823,7 @@ function Portfolio() {
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center">
             <div>
               <p className="font-display text-lg font-semibold text-white">NAY Shaiffi</p>
-              <p className="mt-1 text-sm text-white/35">QA Engineer · Antananarivo, Madagascar</p>
+              <p className="mt-1 text-sm text-white/60">QA Engineer · Antananarivo, Madagascar</p>
             </div>
 
             <div className="flex items-center gap-5">
@@ -840,7 +832,7 @@ function Portfolio() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="text-white/40 transition hover:text-white"
+                className="text-white/55 transition hover:text-white"
               >
                 <Github size={18} />
               </a>
@@ -849,13 +841,13 @@ function Portfolio() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="text-white/40 transition hover:text-white"
+                className="text-white/55 transition hover:text-white"
               >
                 <Linkedin size={18} />
               </a>
               <button
                 onClick={() => scrollToSection('home')}
-                className="inline-flex items-center gap-1.5 text-sm text-white/45 transition hover:text-white"
+                className="inline-flex items-center gap-1.5 text-sm text-white/65 transition hover:text-white"
               >
                 {t.footer.backToTop}
                 <ArrowUpRight size={14} className="-rotate-45" />
@@ -886,12 +878,12 @@ function Portfolio() {
                   <h3 className="font-display text-base font-semibold text-white">
                     {t.video.title}
                   </h3>
-                  <p className="text-xs text-white/40">{t.video.subtitle}</p>
+                  <p className="text-xs font-medium text-white/60">{t.video.subtitle}</p>
                 </div>
               </div>
               <button
                 onClick={() => setShowVideoModal(false)}
-                className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-white/50 transition hover:border-white/20 hover:text-white"
+                className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-white/65 transition hover:border-white/20 hover:text-white"
                 aria-label={t.video.close}
               >
                 <X size={18} />
@@ -911,7 +903,7 @@ function Portfolio() {
                   className="w-full"
                 />
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-white/45">
+              <p className="mt-4 text-sm leading-relaxed text-white/65">
                 <span className="font-medium text-white">{t.video.note}</span>{' '}
                 {t.video.noteText}
               </p>
