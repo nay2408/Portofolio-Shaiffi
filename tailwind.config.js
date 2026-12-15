@@ -7,22 +7,42 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: {
-          950: '#06070a',
-          900: '#0a0c11',
-          850: '#0e1016',
-          800: '#12151d',
-          700: '#1a1e28',
+        surface: {
+          page: 'rgb(var(--surface-page) / <alpha-value>)',
+          section: 'rgb(var(--surface-section) / <alpha-value>)',
+          warm: 'rgb(var(--surface-warm) / <alpha-value>)',
+          'warm-raised': 'rgb(var(--surface-warm-raised) / <alpha-value>)',
+          card: 'rgb(var(--surface-card) / <alpha-value>)',
+          raised: 'rgb(var(--surface-raised) / <alpha-value>)',
+        },
+        paper: {
+          DEFAULT: 'rgb(var(--paper) / <alpha-value>)',
+          card: 'rgb(var(--paper-card) / <alpha-value>)',
+          ink: 'rgb(var(--paper-ink) / <alpha-value>)',
+          muted: 'rgb(var(--paper-muted) / <alpha-value>)',
         },
         accent: {
-          DEFAULT: '#8aa4ff',
-          soft: '#b5c4ff',
-          dim: '#6278cc',
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          soft: 'rgb(var(--accent-soft) / <alpha-value>)',
+          dim: 'rgb(var(--accent-dim) / <alpha-value>)',
+        },
+        warm: {
+          DEFAULT: 'rgb(var(--warm) / <alpha-value>)',
+          soft: 'rgb(var(--warm-soft) / <alpha-value>)',
+          deep: 'rgb(var(--warm-deep) / <alpha-value>)',
+        },
+        cat: {
+          manual: 'rgb(var(--cat-manual) / <alpha-value>)',
+          'manual-deep': 'rgb(var(--cat-manual-deep) / <alpha-value>)',
+          api: 'rgb(var(--cat-api) / <alpha-value>)',
+          'api-deep': 'rgb(var(--cat-api-deep) / <alpha-value>)',
+          automation: 'rgb(var(--cat-automation) / <alpha-value>)',
+          'automation-deep': 'rgb(var(--cat-automation-deep) / <alpha-value>)',
         },
       },
       fontFamily: {
         sans: ['"Source Sans 3"', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-        display: ['Montserrat', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        display: ['"Gilda Display"', 'Georgia', '"Times New Roman"', 'serif'],
       },
       keyframes: {
         'fade-in': {

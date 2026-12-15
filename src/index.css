@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: 'Montserrat';
-  src: url('/fonts/Montserrat-VariableFont_wght.ttf') format('truetype');
-  font-weight: 100 900;
+  font-family: 'Gilda Display';
+  src: url('/fonts/GildaDisplay-Regular.ttf') format('truetype');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -18,27 +18,110 @@
   font-display: swap;
 }
 
+:root {
+  /* Surfaces (60 %) — neutre + zone froide + zone chaude */
+  --surface-page: 6 7 10;
+  --surface-section: 11 18 33;
+  --surface-warm: 30 19 15;
+  --surface-warm-raised: 48 32 26;
+  --surface-card: 23 27 39;
+  --surface-raised: 31 36 51;
+
+  /* Papier (30 %) */
+  --paper: 243 239 230;
+  --paper-card: 252 250 245;
+  --paper-ink: 27 26 23;
+  --paper-muted: 82 77 68;
+
+  /* Accent principal + accent chaud (10 %) */
+  --accent: 138 164 255;
+  --accent-soft: 181 196 255;
+  --accent-dim: 98 120 204;
+  --warm: 233 137 91;
+  --warm-soft: 246 183 151;
+  --warm-deep: 154 69 36;
+
+  /* Couleurs sémantiques par catégorie */
+  --cat-manual: 125 211 252;
+  --cat-manual-deep: 12 101 125;
+  --cat-api: 196 181 253;
+  --cat-api-deep: 91 63 166;
+  --cat-automation: 245 201 107;
+  --cat-automation-deep: 138 90 5;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    scrollbar-color: #262b38 #06070a;
+    scrollbar-color: rgb(var(--surface-raised)) rgb(var(--surface-page));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #06070a;
+    background-color: rgb(var(--surface-page));
     color: #e8eaf0;
   }
 
   ::selection {
-    background-color: rgba(138, 164, 255, 0.35);
+    background-color: rgb(var(--accent) / 0.35);
     color: #ffffff;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:not([tabindex='-1']):focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+
+  .bg-paper a:focus-visible,
+  .bg-paper button:focus-visible,
+  .bg-paper input:focus-visible,
+  .bg-paper textarea:focus-visible,
+  .bg-paper select:focus-visible,
+  .bg-paper [tabindex]:not([tabindex='-1']):focus-visible {
+    outline-color: rgb(var(--warm-deep));
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
   }
 }

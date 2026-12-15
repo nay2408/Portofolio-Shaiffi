@@ -12,6 +12,7 @@ export const translations = {
       home: 'Accueil',
       about: 'À propos',
       skills: 'Compétences',
+      projects: 'Projets',
       experience: 'Expérience',
       contact: 'Contact',
       cta: 'Me contacter',
@@ -20,7 +21,8 @@ export const translations = {
     },
     hero: {
       availability: 'Disponible pour collaborations',
-      role: 'QA Engineer — Antananarivo',
+      role: 'QA Engineer',
+      viewProjects: 'Voir mes projets',
       introLead: 'Je veille à la ',
       introHighlight: 'qualité des applications',
       introMiddle:
@@ -95,6 +97,34 @@ export const translations = {
         'Checklists structurées',
       ],
     },
+    projects: {
+      label: 'Projets',
+      title: 'Études de cas QA.',
+      description:
+        'Trois études de cas sur des applications de pratique publiques : tests manuels, tests d’API et automatisation.',
+      badgeTodo: 'À compléter',
+      visualTodo: 'Visuel à compléter',
+      cards: {
+        manual: {
+          category: 'Tests manuels',
+          title: 'Étude de cas — Tests manuels',
+          summary:
+            'À compléter : application publique cible, périmètre de test, checklist et anomalies documentées.',
+        },
+        api: {
+          category: 'Tests d’API',
+          title: 'Étude de cas — Tests d’API',
+          summary:
+            'À compléter : application publique cible, endpoints testés, scénarios et résultats.',
+        },
+        automation: {
+          category: 'Automatisation',
+          title: 'Étude de cas — Automatisation',
+          summary:
+            'À compléter : application publique cible, scénarios automatisés, outil utilisé et résultats.',
+        },
+      },
+    },
     experience: {
       label: 'Expérience',
       title: 'Parcours professionnel.',
@@ -154,8 +184,14 @@ export const translations = {
       error: 'Erreur d’envoi',
       errorDesc: 'Une erreur s’est produite. Merci de réessayer.',
       back: 'Retour au formulaire',
+      privacy:
+        'Vos informations sont utilisées uniquement pour répondre à votre message.',
+      copyEmail: 'Copier l’email',
+      copied: 'Email copié',
+      copyError: 'Copie impossible',
       form: {
         name: 'Nom complet *',
+        email: 'Email *',
         namePlaceholder: 'Votre nom',
         subject: 'Sujet *',
         subjectPlaceholder: 'Objet de votre message',
@@ -167,6 +203,12 @@ export const translations = {
     },
     footer: {
       backToTop: 'Haut de page',
+      rights: 'Tous droits réservés.',
+      legal: 'Mentions légales',
+      legalTitle: 'Mentions légales',
+      legalBody:
+        'Site personnel de NAY Shaiffi. Contact : shaiffinay07@gmail.com. Hébergement : Vercel.',
+      close: 'Fermer',
     },
     video: {
       aria: 'Démonstration du projet',
@@ -192,6 +234,7 @@ export const translations = {
       home: 'Home',
       about: 'About',
       skills: 'Skills',
+      projects: 'Projects',
       experience: 'Experience',
       contact: 'Contact',
       cta: 'Get in touch',
@@ -200,7 +243,8 @@ export const translations = {
     },
     hero: {
       availability: 'Available for collaborations',
-      role: 'QA Engineer — Antananarivo',
+      role: 'QA Engineer',
+      viewProjects: 'View my projects',
       introLead: 'I focus on the ',
       introHighlight: 'quality of applications',
       introMiddle:
@@ -275,6 +319,34 @@ export const translations = {
         'Structured checklists',
       ],
     },
+    projects: {
+      label: 'Projects',
+      title: 'QA case studies.',
+      description:
+        'Three case studies on public practice applications: manual testing, API testing and automation.',
+      badgeTodo: 'To be completed',
+      visualTodo: 'Visual to be completed',
+      cards: {
+        manual: {
+          category: 'Manual testing',
+          title: 'Case study — Manual testing',
+          summary:
+            'To be completed: target public application, test scope, checklist and documented defects.',
+        },
+        api: {
+          category: 'API testing',
+          title: 'Case study — API testing',
+          summary:
+            'To be completed: target public application, tested endpoints, scenarios and results.',
+        },
+        automation: {
+          category: 'Automation',
+          title: 'Case study — Automation',
+          summary:
+            'To be completed: target public application, automated scenarios, tool used and results.',
+        },
+      },
+    },
     experience: {
       label: 'Experience',
       title: 'Professional background.',
@@ -333,8 +405,14 @@ export const translations = {
       error: 'Sending error',
       errorDesc: 'Something went wrong. Please try again.',
       back: 'Back to the form',
+      privacy:
+        'Your information is only used to respond to your message.',
+      copyEmail: 'Copy email',
+      copied: 'Email copied',
+      copyError: 'Copy failed',
       form: {
         name: 'Full name *',
+        email: 'Email *',
         namePlaceholder: 'Your name',
         subject: 'Subject *',
         subjectPlaceholder: 'Subject of your message',
@@ -346,6 +424,12 @@ export const translations = {
     },
     footer: {
       backToTop: 'Back to top',
+      rights: 'All rights reserved.',
+      legal: 'Legal notice',
+      legalTitle: 'Legal notice',
+      legalBody:
+        'Personal website of NAY Shaiffi. Contact: shaiffinay07@gmail.com. Hosting: Vercel.',
+      close: 'Close',
     },
     video: {
       aria: 'Project demo',

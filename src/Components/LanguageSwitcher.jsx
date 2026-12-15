@@ -13,9 +13,13 @@ export default function LanguageSwitcher({ className = '' }) {
     <div
       role="group"
       aria-label={t.language.label}
-      className={`inline-flex items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.03] p-1 ${className}`}
+      className={`inline-flex shrink-0 items-center gap-0.5 rounded-full border border-white/10 bg-surface-card p-0.5 ${className}`}
     >
-      <Languages size={13} className="ml-1.5 mr-0.5 text-white/55" aria-hidden="true" />
+      <Languages
+        size={13}
+        className="ml-1.5 mr-0.5 shrink-0 text-white/55"
+        aria-hidden="true"
+      />
       {LANGUAGES.map((language) => {
         const isActive = lang === language.code;
         return (
@@ -26,9 +30,9 @@ export default function LanguageSwitcher({ className = '' }) {
             aria-pressed={isActive}
             aria-label={language.label}
             title={language.label}
-            className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors ${
+            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card ${
               isActive
-                ? 'bg-accent text-ink-950'
+                ? 'bg-accent text-surface-page'
                 : 'text-white/60 hover:text-white'
             }`}
           >

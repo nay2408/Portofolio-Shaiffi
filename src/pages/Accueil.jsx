@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import {
   AlertCircle,
@@ -6,6 +6,7 @@ import {
   Bug,
   CheckCircle2,
   Code2,
+  Copy,
   Download,
   FileText,
   Github,
@@ -15,7 +16,6 @@ import {
   MapPin,
   Menu,
   Phone,
-  Play,
   Send,
   ShieldCheck,
   Sparkles,
@@ -27,13 +27,20 @@ import { useLanguage } from '../i18n/LanguageContext';
 const EMAILJS_SERVICE_ID = 'service_v9acyg9';
 const EMAILJS_TEMPLATE_ID = 'template_bgc3w0c';
 const EMAILJS_PUBLIC_KEY = 'oEr--0Ipt5fYwXVl7';
+const CONTACT_EMAIL = 'shaiffinay07@gmail.com';
 
-const NAV_ITEMS = ['home', 'about', 'skills', 'experience', 'contact'];
+const NAV_ITEMS = ['home', 'about', 'skills', 'projets', 'experience', 'contact'];
+
+const PROJECT_CARDS = [
+  { key: 'manual', accent: 'text-cat-manual', chip: 'bg-cat-manual/10', dot: 'bg-cat-manual' },
+  { key: 'api', accent: 'text-cat-api', chip: 'bg-cat-api/10', dot: 'bg-cat-api' },
+  { key: 'automation', accent: 'text-cat-automation', chip: 'bg-cat-automation/10', dot: 'bg-cat-automation' },
+];
 
 const AUTOMATION_SKILLS = [
-  { name: 'Playwright', level: 75, bar: 'bg-accent' },
-  { name: 'Postman', level: 60, bar: 'bg-accent-soft' },
-  { name: 'SQL', level: 50, bar: 'bg-accent-dim' },
+  { name: 'Playwright', level: 75, bar: 'bg-cat-automation' },
+  { name: 'Postman', level: 60, bar: 'bg-cat-api' },
+  { name: 'SQL', level: 50, bar: 'bg-accent' },
 ];
 
 const TOOLS = [
@@ -57,19 +64,32 @@ const VALUES = [
   { icon: Bug, key: 'reports' },
 ];
 
-function SectionHeader({ index, label, title, description }) {
+function SectionHeader({ index, title, description, tone = 'dark' }) {
+  const light = tone === 'light';
   return (
-    <div className="mb-14 flex flex-col gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
-          <span className="text-white/55">{index}</span> — {label}
-        </p>
-        <h2 className="mt-3 text-balance font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">
+    <div
+      className={`mb-14 flex flex-col gap-6 border-b pb-8 md:flex-row md:items-end md:justify-between ${
+        light ? 'border-paper-ink/15' : 'border-white/10'
+      }`}
+    >
+      <div className="flex items-baseline gap-4">
+        <span className={`font-display text-lg ${light ? 'text-warm-deep' : 'text-warm'}`}>{index}</span>
+        <h2
+          className={`text-balance font-display text-3xl tracking-tight md:text-4xl ${
+            light ? 'text-paper-ink' : 'text-white'
+          }`}
+        >
           {title}
         </h2>
       </div>
       {description && (
-        <p className="max-w-md text-sm leading-relaxed text-white/65 md:text-right">{description}</p>
+        <p
+          className={`max-w-md text-balance text-sm leading-relaxed md:text-right ${
+            light ? 'text-paper-muted' : 'text-white/70'
+          }`}
+        >
+          {description}
+        </p>
       )}
     </div>
   );
@@ -87,6 +107,15 @@ export function ContactSection() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isError, setIsError] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [copyStatus, setCopyStatus] = useState(null);
+  const copyTimer = useRef(null);
+
+  useEffect(
+    () => () => {
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+    },
+    []
+  );
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -94,6 +123,32 @@ export function ContactSection() {
       ...prev,
       [name]: value,
     }));
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(CONTACT_EMAIL);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = CONTACT_EMAIL;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const succeeded = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (!succeeded) throw new Error('copy failed');
+      }
+      setCopyStatus('copied');
+    } catch (error) {
+      console.error("Erreur lors de la copie de l'email:", error);
+      setCopyStatus('error');
+    }
+
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopyStatus(null), 2500);
   };
 
   const handleSubmit = async (e) => {
@@ -132,34 +187,34 @@ export function ContactSection() {
     }
   };
 
-  return (
-    <section id="contact" className="relative py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-6">
-        <SectionHeader
-          index="04"
-          label={t.contact.label}
-          title={t.contact.title}
-          description={t.contact.description}
-        />
+  const copyLabel =
+    copyStatus === 'copied'
+      ? t.contact.copied
+      : copyStatus === 'error'
+        ? t.contact.copyError
+        : t.contact.copyEmail;
 
-        <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="space-y-4">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
-                {t.contact.details}
-              </p>
+  return (
+    <section id="contact" className="relative bg-surface-section py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeader index="05" title={t.contact.title} description={t.contact.description} />
+
+        <div className="reveal grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="space-y-8">
+            <div className="rounded-xl border border-white/10 bg-surface-card p-6 md:p-8">
+              <p className="mb-5 font-display text-lg text-white">{t.contact.details}</p>
 
               <div className="space-y-1">
                 <a
-                  href="mailto:shaiffinay07@gmail.com"
-                  className="group flex items-center gap-4 rounded-xl px-3 py-3 transition hover:bg-white/[0.04]"
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="group flex min-h-[44px] items-center gap-4 rounded-lg px-3 py-3 transition hover:bg-surface-raised"
                 >
-                  <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-accent">
+                  <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg bg-surface-raised text-accent">
                     <Mail size={18} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-xs font-medium text-white/60">{t.contact.email}</span>
-                    <span className="block truncate text-sm text-white">shaiffinay07@gmail.com</span>
+                    <span className="block text-sm text-white/60">{t.contact.email}</span>
+                    <span className="block truncate text-sm text-white">{CONTACT_EMAIL}</span>
                   </span>
                   <ArrowUpRight
                     size={16}
@@ -167,29 +222,44 @@ export function ContactSection() {
                   />
                 </a>
 
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className={`group flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition hover:bg-surface-raised ${
+                    copyStatus === 'error'
+                      ? 'text-red-300'
+                      : copyStatus === 'copied'
+                        ? 'text-emerald-300'
+                        : 'text-white/70 hover:text-white'
+                  }`}
+                >
+                  <Copy size={16} className="flex-shrink-0 text-accent" />
+                  <span aria-live="polite">{copyLabel}</span>
+                </button>
+
                 <a
                   href="tel:+261349634974"
-                  className="group flex items-center gap-4 rounded-xl px-3 py-3 transition hover:bg-white/[0.04]"
+                  className="group flex min-h-[44px] items-center gap-4 rounded-lg px-3 py-3 transition hover:bg-surface-raised"
                 >
-                  <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-emerald-300">
+                  <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg bg-warm/10 text-warm">
                     <Phone size={18} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-xs font-medium text-white/60">{t.contact.phone}</span>
+                    <span className="block text-sm text-white/60">{t.contact.phone}</span>
                     <span className="block text-sm text-white">+261 34 96 349 74</span>
                   </span>
                   <ArrowUpRight
                     size={16}
-                    className="ml-auto flex-shrink-0 text-white/45 transition group-hover:text-emerald-300"
+                    className="ml-auto flex-shrink-0 text-white/45 transition group-hover:text-warm"
                   />
                 </a>
 
-                <div className="flex items-center gap-4 rounded-xl px-3 py-3">
-                  <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-white/60">
+                <div className="flex min-h-[44px] items-center gap-4 px-3 py-3">
+                  <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg bg-accent/10 text-accent">
                     <MapPin size={18} />
                   </span>
                   <span>
-                    <span className="block text-xs font-medium text-white/60">{t.contact.location}</span>
+                    <span className="block text-sm text-white/60">{t.contact.location}</span>
                     <span className="block text-sm text-white">Antananarivo, Madagascar</span>
                   </span>
                 </div>
@@ -197,9 +267,9 @@ export function ContactSection() {
                 <a
                   href="/CV-Nay-Shaiffi-2025.pdf"
                   download
-                  className="mt-3 flex items-center gap-4 rounded-xl border border-accent/25 bg-accent/10 px-4 py-3.5 transition hover:bg-accent/15"
+                  className="mt-4 flex min-h-[44px] items-center gap-4 rounded-lg border border-accent/25 bg-accent/10 px-4 py-3.5 transition hover:bg-accent/15"
                 >
-                  <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg bg-accent text-ink-950">
+                  <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg bg-accent text-surface-page">
                     <FileText size={18} />
                   </span>
                   <span>
@@ -211,16 +281,14 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
-                {t.contact.social}
-              </p>
+            <div>
+              <p className="mb-3 font-display text-lg text-white">{t.contact.social}</p>
               <div className="grid grid-cols-2 gap-3">
                 <a
                   href="https://github.com/nay2408"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/20 hover:bg-white/[0.04] hover:text-white"
+                  className="flex min-h-[44px] items-center gap-3 rounded-lg border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/20 hover:bg-surface-raised hover:text-white"
                 >
                   <Github size={18} />
                   GitHub
@@ -229,53 +297,37 @@ export function ContactSection() {
                   href="https://www.linkedin.com/in/shaiffi-nay-747870399"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/20 hover:bg-white/[0.04] hover:text-white"
+                  className="flex min-h-[44px] items-center gap-3 rounded-lg border border-white/10 px-4 py-3 text-sm text-white/70 transition hover:border-white/20 hover:bg-surface-raised hover:text-white"
                 >
                   <Linkedin size={18} />
                   LinkedIn
                 </a>
               </div>
             </div>
-
-            <div className="flex items-start gap-4 rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.06] p-6">
-              <span className="mt-0.5 grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg border border-emerald-400/20 bg-emerald-400/10 text-emerald-300">
-                <CheckCircle2 size={18} />
-              </span>
-              <div>
-                <p className="text-sm font-medium text-white">{t.contact.open}</p>
-                <p className="mt-1 text-sm leading-relaxed text-white/65">
-                  {t.contact.openDesc}
-                </p>
-              </div>
-            </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
-            <h3 className="font-display text-xl font-semibold text-white">{t.contact.sendTitle}</h3>
-            <p className="mt-2 text-sm text-white/65">{t.contact.reply}</p>
+          <div className="rounded-xl border border-white/10 bg-surface-card p-6 md:p-8">
+            <h3 className="font-display text-2xl text-white">{t.contact.sendTitle}</h3>
+            <p className="mt-2 text-balance text-sm text-white/65">{t.contact.reply}</p>
 
             {isSubmitted ? (
               <div className="flex flex-col items-center justify-center py-16 text-center">
                 <div className="grid h-14 w-14 place-items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 text-emerald-300">
                   <CheckCircle2 size={26} />
                 </div>
-                <h4 className="mt-5 font-display text-lg font-semibold text-white">{t.contact.sent}</h4>
-                <p className="mt-2 text-sm text-white/65">
-                  {t.contact.sentDesc}
-                </p>
+                <h4 className="mt-5 font-display text-xl text-white">{t.contact.sent}</h4>
+                <p className="mt-2 text-balance text-sm text-white/65">{t.contact.sentDesc}</p>
               </div>
             ) : isError ? (
               <div className="flex flex-col items-center justify-center py-16 text-center">
                 <div className="grid h-14 w-14 place-items-center rounded-full border border-red-400/30 bg-red-400/10 text-red-300">
                   <AlertCircle size={26} />
                 </div>
-                <h4 className="mt-5 font-display text-lg font-semibold text-white">{t.contact.error}</h4>
-                <p className="mt-2 text-sm text-white/65">
-                  {t.contact.errorDesc}
-                </p>
+                <h4 className="mt-5 font-display text-xl text-white">{t.contact.error}</h4>
+                <p className="mt-2 text-balance text-sm text-white/65">{t.contact.errorDesc}</p>
                 <button
                   onClick={() => setIsError(false)}
-                  className="mt-4 text-sm font-medium text-accent underline underline-offset-4 hover:text-accent-soft"
+                  className="mt-4 inline-flex min-h-[44px] items-center text-sm font-medium text-accent underline underline-offset-4 transition hover:text-accent-soft"
                 >
                   {t.contact.back}
                 </button>
@@ -284,7 +336,7 @@ export function ContactSection() {
               <form onSubmit={handleSubmit} className="mt-7 space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="nom" className="mb-2 block text-xs font-medium text-white/70">
+                    <label htmlFor="nom" className="mb-2 block text-sm font-medium text-white/75">
                       {t.contact.form.name}
                     </label>
                     <input
@@ -295,12 +347,12 @@ export function ContactSection() {
                       onChange={handleChange}
                       required
                       placeholder={t.contact.form.namePlaceholder}
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40"
+                      className="min-h-[44px] w-full rounded-lg border border-white/10 bg-surface-raised px-4 py-3 text-sm text-white placeholder:text-white/50 transition focus:border-accent/60"
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="mb-2 block text-xs font-medium text-white/70">
-                      Email *
+                    <label htmlFor="email" className="mb-2 block text-sm font-medium text-white/75">
+                      {t.contact.form.email}
                     </label>
                     <input
                       type="email"
@@ -310,13 +362,13 @@ export function ContactSection() {
                       onChange={handleChange}
                       required
                       placeholder="vous@email.com"
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40"
+                      className="min-h-[44px] w-full rounded-lg border border-white/10 bg-surface-raised px-4 py-3 text-sm text-white placeholder:text-white/50 transition focus:border-accent/60"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="sujet" className="mb-2 block text-xs font-medium text-white/70">
+                  <label htmlFor="sujet" className="mb-2 block text-sm font-medium text-white/75">
                     {t.contact.form.subject}
                   </label>
                   <input
@@ -327,13 +379,13 @@ export function ContactSection() {
                     onChange={handleChange}
                     required
                     placeholder={t.contact.form.subjectPlaceholder}
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40"
+                    className="min-h-[44px] w-full rounded-lg border border-white/10 bg-surface-raised px-4 py-3 text-sm text-white placeholder:text-white/50 transition focus:border-accent/60"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="mb-2 block text-xs font-medium text-white/70">
-                    Message *
+                  <label htmlFor="message" className="mb-2 block text-sm font-medium text-white/75">
+                    {t.contact.form.message}
                   </label>
                   <textarea
                     id="message"
@@ -341,20 +393,20 @@ export function ContactSection() {
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    rows={6}
+                    rows={4}
                     placeholder={t.contact.form.messagePlaceholder}
-                    className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-accent/60 focus:outline-none focus:ring-1 focus:ring-accent/40"
+                    className="min-h-[44px] w-full resize-none rounded-lg border border-white/10 bg-surface-raised px-4 py-3 text-sm text-white placeholder:text-white/50 transition focus:border-accent/60"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="group flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-ink-950 transition hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-50"
+                  className="group flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-surface-page transition hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isLoading ? (
                     <>
-                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink-950 border-t-transparent" />
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-surface-page border-t-transparent" />
                       {t.contact.form.sending}
                     </>
                   ) : (
@@ -364,6 +416,10 @@ export function ContactSection() {
                     </>
                   )}
                 </button>
+
+                <p className="text-balance text-xs leading-relaxed text-white/55">
+                  {t.contact.privacy}
+                </p>
               </form>
             )}
           </div>
@@ -377,8 +433,9 @@ function Portfolio() {
   const { t } = useLanguage();
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
-  const [showVideoModal, setShowVideoModal] = useState(false);
+  const [showLegalModal, setShowLegalModal] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const currentYear = new Date().getFullYear();
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
@@ -402,48 +459,75 @@ function Portfolio() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = showVideoModal ? 'hidden' : '';
+    const elements = Array.from(document.querySelectorAll('.reveal'));
+    if (!elements.length) return undefined;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      elements.forEach((element) => element.classList.add('is-visible'));
+      return undefined;
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    elements.forEach((element) => revealObserver.observe(element));
+    return () => revealObserver.disconnect();
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = showLegalModal ? 'hidden' : '';
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') setShowVideoModal(false);
+      if (event.key === 'Escape') setShowLegalModal(false);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [showVideoModal]);
+  }, [showLegalModal]);
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const reducedMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      element.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
       setActiveSection(sectionId);
       setMenuOpen(false);
     }
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-ink-950 font-sans text-white antialiased">
-      <div className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute -top-48 left-1/2 h-[560px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(138,164,255,0.14),transparent_65%)] blur-2xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[length:76px_76px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-      </div>
-
+    <div className="relative min-h-screen overflow-x-hidden bg-surface-page font-sans text-white antialiased">
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           isScrolled || menuOpen
-            ? 'border-b border-white/10 bg-ink-950/80 backdrop-blur-xl'
+            ? 'border-b border-white/10 bg-surface-page/90 backdrop-blur-xl'
             : 'border-b border-transparent bg-transparent'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <button onClick={() => scrollToSection('home')} className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-lg border border-accent/30 bg-accent/10 font-display text-[11px] font-bold text-accent">
+          <button
+            onClick={() => scrollToSection('home')}
+            className="flex min-h-[44px] items-center gap-2.5"
+          >
+            <span className="grid h-8 w-8 place-items-center rounded-lg border border-accent/30 bg-accent/10 font-display text-sm text-accent">
               NS
             </span>
-            <span className="font-display text-sm font-semibold tracking-wide text-white">
-              nay shaiffi
-            </span>
+            <span className="font-display text-base tracking-wide text-white">nay shaiffi</span>
           </button>
 
           <nav className="hidden items-center gap-1 lg:flex">
@@ -451,13 +535,13 @@ function Portfolio() {
               <button
                 key={item}
                 onClick={() => scrollToSection(item)}
-                className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
+                className={`relative inline-flex min-h-[44px] items-center rounded-full px-4 text-sm transition-colors ${
                   activeSection === item ? 'text-white' : 'text-white/60 hover:text-white'
                 }`}
               >
-                {t.nav[item]}
+                {item === 'projets' ? t.nav.projects : t.nav[item]}
                 {activeSection === item && (
-                  <span className="absolute inset-x-4 -bottom-px h-px bg-accent" />
+                  <span className="absolute inset-x-4 bottom-1 h-px bg-accent" />
                 )}
               </button>
             ))}
@@ -467,14 +551,14 @@ function Portfolio() {
             <LanguageSwitcher />
             <button
               onClick={() => scrollToSection('contact')}
-              className="hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-accent-soft lg:inline-flex"
+              className="hidden min-h-[44px] items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-white/80 transition hover:border-white/30 hover:text-white lg:inline-flex"
             >
               {t.nav.cta}
-              <ArrowUpRight size={15} />
+              <ArrowUpRight size={15} className="text-white/60" />
             </button>
             <button
               onClick={() => setMenuOpen((open) => !open)}
-              className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-white/70 transition hover:border-white/20 hover:text-white lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-lg border border-white/10 text-white/70 transition hover:border-white/20 hover:text-white lg:hidden"
               aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={menuOpen}
             >
@@ -484,17 +568,17 @@ function Portfolio() {
         </div>
 
         {menuOpen && (
-          <div className="border-t border-white/10 bg-ink-950/95 px-6 py-4 lg:hidden">
+          <div className="border-t border-white/10 bg-surface-page/95 px-6 py-4 lg:hidden">
             <div className="flex flex-col">
               {NAV_ITEMS.map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
-                  className={`flex items-center justify-between border-b border-white/5 py-3 text-left text-sm last:border-0 ${
+                  className={`flex min-h-[44px] items-center justify-between border-b border-white/5 py-3 text-left text-sm last:border-0 ${
                     activeSection === item ? 'text-accent' : 'text-white/75'
                   }`}
                 >
-                  {t.nav[item]}
+                  {item === 'projets' ? t.nav.projects : t.nav[item]}
                   <ArrowUpRight size={15} className="text-white/45" />
                 </button>
               ))}
@@ -505,27 +589,27 @@ function Portfolio() {
 
       <main className="relative z-10">
         <section id="home" className="flex min-h-screen items-center pt-16">
-          <div className="mx-auto w-full max-w-6xl px-6 py-20">
-            <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="mx-auto w-full max-w-6xl px-6 py-8 sm:py-16 lg:py-20">
+            <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
               <div className="animate-fade-up">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-warm/30 bg-warm/10 px-4 py-2">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-warm" />
+                  <span className="text-sm font-medium text-warm-soft">
                     {t.hero.availability}
                   </span>
                 </div>
 
-                <p className="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                <p className="mt-6 text-base font-semibold text-accent sm:mt-8">
                   {t.hero.role}
                 </p>
 
-                <h1 className="mt-4 font-display text-5xl font-semibold leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+                <h1 className="mt-3 font-display text-[2.75rem] leading-[0.95] sm:mt-4 sm:text-6xl lg:text-7xl">
                   NAY
                   <br />
                   <span className="text-white">Shaiffi.</span>
                 </h1>
 
-                <p className="mt-7 max-w-xl text-balance text-base leading-relaxed text-white/70 sm:text-lg">
+                <p className="mt-5 max-w-xl text-balance text-base leading-relaxed text-white/70 sm:mt-7 sm:text-lg">
                   {t.hero.introLead}
                   <span className="text-white">{t.hero.introHighlight}</span>
                   {t.hero.introMiddle}
@@ -533,33 +617,34 @@ function Portfolio() {
                   {t.hero.introTail}
                 </p>
 
-                <div className="mt-9 flex flex-wrap items-center gap-3">
+                <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9">
                   <button
-                    onClick={() => scrollToSection('contact')}
-                    className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-ink-950 transition hover:bg-accent-soft"
+                    onClick={() => scrollToSection('projets')}
+                    className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-surface-page transition hover:bg-accent-soft"
                   >
-                    {t.hero.start}
+                    {t.hero.viewProjects}
                     <ArrowUpRight
                       size={16}
                       className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
                   </button>
-                  <button
-                    onClick={() => setShowVideoModal(true)}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-medium text-white/75 transition hover:border-white/30 hover:text-white"
+                  <a
+                    href="/CV-Nay-Shaiffi-2025.pdf"
+                    download
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-warm/35 px-6 py-3.5 text-sm font-medium text-warm-soft transition hover:border-warm/60 hover:text-white"
                   >
-                    <Play size={15} />
-                    {t.hero.demo}
-                  </button>
+                    <Download size={15} />
+                    {t.contact.downloadCV}
+                  </a>
                 </div>
 
-                <div className="mt-9 flex items-center gap-5">
+                <div className="mt-6 flex items-center gap-2 sm:mt-9">
                   <a
                     href="https://github.com/nay2408"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="text-white/55 transition hover:text-white"
+                    className="grid h-11 w-11 place-items-center rounded-full text-white/55 transition hover:text-white"
                   >
                     <Github size={19} />
                   </a>
@@ -568,7 +653,7 @@ function Portfolio() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="text-white/55 transition hover:text-white"
+                    className="grid h-11 w-11 place-items-center rounded-full text-white/55 transition hover:text-white"
                   >
                     <Linkedin size={19} />
                   </a>
@@ -576,105 +661,78 @@ function Portfolio() {
               </div>
 
               <div
-                className="relative mx-auto w-full max-w-sm animate-fade-up lg:mx-0 lg:ml-auto"
+                className="mx-auto w-full max-w-sm animate-fade-up lg:mx-0 lg:ml-auto"
                 style={{ animationDelay: '120ms' }}
               >
-                <div className="relative rounded-[1.75rem] border border-white/10 bg-ink-850 p-2 shadow-[0_40px_90px_-45px_rgba(0,0,0,0.95)]">
-                  <div className="relative overflow-hidden rounded-[1.35rem]">
-                    <img
-                      src="/portrait-shaiffi.jpg"
-                      alt="NAY Shaiffi"
-                      width="736"
-                      height="832"
-                      className="h-[26rem] w-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/10 to-transparent" />
-                    <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-xl border border-white/10 bg-ink-950/70 px-4 py-3 backdrop-blur-md">
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
-                          {t.hero.basedIn}
-                        </p>
-                        <p className="mt-0.5 text-sm text-white">{t.hero.location}</p>
-                      </div>
-                      <MapPin size={18} className="text-accent" />
-                    </div>
-                  </div>
+                <div className="rounded-2xl border border-accent/25 bg-surface-card p-2">
+                  <img
+                    src="/portrait-affiche.webp"
+                    alt="NAY Shaiffi"
+                    width="602"
+                    height="752"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="aspect-[4/5] w-full rounded-xl object-cover"
+                  />
                 </div>
               </div>
             </div>
 
-            <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/[0.08] sm:grid-cols-4">
-              {[
-                { label: t.hero.stats.focus, value: t.hero.stats.focusValue },
-                { label: t.hero.stats.automation, value: t.hero.stats.automationValue },
-                { label: t.hero.stats.api, value: t.hero.stats.apiValue },
-                { label: t.hero.stats.base, value: t.hero.stats.baseValue },
-              ].map((item) => (
-                <div key={item.label} className="bg-ink-950 px-5 py-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">
-                    {item.label}
-                  </p>
-                  <p className="mt-1.5 text-[15px] font-semibold text-white">{item.value}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
-        <section id="about" className="border-t border-white/5 py-24 md:py-32">
+        <section id="about" className="bg-paper py-24 text-paper-ink md:py-32">
           <div className="mx-auto max-w-6xl px-6">
             <SectionHeader
               index="01"
-              label={t.about.label}
               title={t.about.title}
               description={t.about.description}
+              tone="light"
             />
 
-            <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-              <div className="space-y-5 text-[15px] leading-relaxed text-white/70 md:text-base">
-                <p>
+            <div className="reveal grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+              <div className="space-y-5 text-[15px] leading-relaxed text-paper-muted md:text-base">
+                <p className="text-balance">
                   {t.about.p1Lead}
-                  <span className="font-medium text-white">{t.about.p1Highlight}</span>
+                  <span className="font-semibold text-paper-ink">{t.about.p1Highlight}</span>
                   {t.about.p1Tail}
                 </p>
-                <p>{t.about.p2}</p>
-                <p>
+                <p className="text-balance">{t.about.p2}</p>
+                <p className="text-balance">
                   {t.about.p3Lead}
-                  <span className="font-medium text-white">{t.about.p3Highlight}</span>
+                  <span className="font-semibold text-paper-ink">{t.about.p3Highlight}</span>
                   {t.about.p3Tail}
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
-                  {t.about.profile}
-                </p>
-                <dl className="mt-5 divide-y divide-white/10">
+              <div className="rounded-xl border border-paper-ink/10 bg-paper-card p-6">
+                <p className="font-display text-lg text-paper-ink">{t.about.profile}</p>
+                <dl className="mt-5 divide-y divide-paper-ink/10">
                   {t.about.rows.map((row) => (
-                    <div key={row.label} className="flex items-start justify-between gap-6 py-3 first:pt-0 last:pb-0">
-                      <dt className="text-xs font-medium text-white/60">{row.label}</dt>
-                      <dd className="text-right text-sm text-white/90">{row.value}</dd>
+                    <div
+                      key={row.label}
+                      className="flex items-start justify-between gap-6 py-3 first:pt-0 last:pb-0"
+                    >
+                      <dt className="text-sm text-paper-muted">{row.label}</dt>
+                      <dd className="text-right text-sm font-medium text-paper-ink">{row.value}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
             </div>
 
-            <div className="mt-12 grid gap-4 sm:grid-cols-3">
+            <div className="reveal mt-12 grid gap-8 sm:grid-cols-3 sm:gap-6">
               {VALUES.map((item) => {
                 const value = t.about.values[item.key];
                 return (
-                  <div
-                    key={item.key}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-white/20 hover:bg-white/[0.05]"
-                  >
-                    <span className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-accent">
+                  <div key={item.key} className="border-t border-paper-ink/15 pt-5">
+                    <span className="grid h-10 w-10 place-items-center rounded-lg bg-paper-ink/[0.05] text-warm-deep">
                       <item.icon size={18} />
                     </span>
-                    <h3 className="mt-4 font-display text-base font-semibold text-white">
-                      {value.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/65">{value.desc}</p>
+                    <h3 className="mt-4 font-display text-lg text-paper-ink">{value.title}</h3>
+                    <p className="mt-2 text-balance text-sm leading-relaxed text-paper-muted">
+                      {value.desc}
+                    </p>
                   </div>
                 );
               })}
@@ -682,45 +740,44 @@ function Portfolio() {
           </div>
         </section>
 
-        <section id="skills" className="border-t border-white/5 py-24 md:py-32">
+        <section id="skills" className="bg-surface-section py-24 md:py-32">
           <div className="mx-auto max-w-6xl px-6">
             <SectionHeader
               index="02"
-              label={t.skills.label}
               title={t.skills.title}
               description={t.skills.description}
             />
 
-            <div className="grid gap-4 md:grid-cols-3">
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+            <div className="reveal grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/10">
+              <div className="md:pr-8">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-accent">
+                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-cat-manual/10 text-cat-manual">
                     <CheckCircle2 size={18} />
                   </span>
-                  <h3 className="font-display text-base font-semibold text-white">{t.skills.manual}</h3>
+                  <h3 className="font-display text-xl text-white">{t.skills.manual}</h3>
                 </div>
                 <ul className="mt-6 space-y-3">
                   {t.skills.manualItems.map((skill) => (
                     <li key={skill} className="flex items-start gap-3 text-sm text-white/70">
-                      <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-accent" />
+                      <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cat-manual" />
                       {skill}
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+              <div className="md:px-8">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-accent">
+                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-cat-automation/10 text-cat-automation">
                     <Layers size={18} />
                   </span>
-                  <h3 className="font-display text-base font-semibold text-white">{t.skills.automation}</h3>
+                  <h3 className="font-display text-xl text-white">{t.skills.automation}</h3>
                 </div>
                 <div className="mt-6 space-y-5">
                   {AUTOMATION_SKILLS.map((tool) => (
                     <div key={tool.name}>
-                      <div className="mb-2 flex items-center justify-between text-xs">
-                        <span className="text-white/70">{tool.name}</span>
+                      <div className="mb-2 flex items-center justify-between text-sm">
+                        <span className="text-white/75">{tool.name}</span>
                         <span className="font-semibold text-white/60">{tool.level}%</span>
                       </div>
                       <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
@@ -734,18 +791,18 @@ function Portfolio() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+              <div className="md:pl-8">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-accent">
+                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-warm/10 text-warm">
                     <Code2 size={18} />
                   </span>
-                  <h3 className="font-display text-base font-semibold text-white">{t.skills.tools}</h3>
+                  <h3 className="font-display text-xl text-white">{t.skills.tools}</h3>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {TOOLS.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white/70 transition hover:border-white/25 hover:text-white"
+                      className="rounded-full bg-surface-raised px-3 py-1.5 text-xs text-white/70 transition hover:text-white"
                     >
                       {tech}
                     </span>
@@ -756,27 +813,76 @@ function Portfolio() {
           </div>
         </section>
 
-        <section id="experience" className="border-t border-white/5 py-24 md:py-32">
+        <section id="projets" className="bg-surface-page py-24 md:py-32">
           <div className="mx-auto max-w-6xl px-6">
             <SectionHeader
               index="03"
-              label={t.experience.label}
+              title={t.projects.title}
+              description={t.projects.description}
+            />
+
+            <div className="reveal grid gap-5 md:grid-cols-3">
+              {PROJECT_CARDS.map((item) => {
+                const card = t.projects.cards[item.key];
+                return (
+                  <article
+                    key={item.key}
+                    className="flex flex-col rounded-xl border border-white/10 bg-surface-card p-6"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${item.chip} ${item.accent}`}
+                      >
+                        <span className={`h-1.5 w-1.5 rounded-full ${item.dot}`} />
+                        {card.category}
+                      </span>
+                      <span className="rounded-full border border-warm/30 bg-warm/10 px-2.5 py-1 text-xs font-medium text-warm-soft">
+                        {t.projects.badgeTodo}
+                      </span>
+                    </div>
+
+                    <div className="mt-5 flex aspect-[16/10] items-center justify-center rounded-lg border border-dashed border-white/15 bg-surface-raised/40 px-4 text-center text-sm text-white/55">
+                      {t.projects.visualTodo}
+                    </div>
+
+                    <h3 className="mt-5 font-display text-xl text-white">{card.title}</h3>
+                    <p className="mt-2 text-balance text-sm leading-relaxed text-white/65">
+                      {card.summary}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" className="bg-surface-warm py-24 md:py-32">
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionHeader
+              index="04"
               title={t.experience.title}
               description={t.experience.description}
             />
 
-            <div className="space-y-4">
+            <div className="reveal relative">
+              <span
+                aria-hidden="true"
+                className="absolute bottom-2 left-0 top-2 w-px bg-warm/25"
+              />
               {t.experience.items.map((exp) => (
-                <div
+                <article
                   key={`${exp.company}-${exp.period}`}
-                  className="group grid gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition hover:border-white/20 hover:bg-white/[0.04] md:grid-cols-[190px_1fr] md:p-8"
+                  className="relative grid gap-3 pb-12 pl-6 last:pb-0 md:grid-cols-[190px_1fr] md:gap-10 md:pl-10"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-[-5px] top-1.5 h-2.5 w-2.5 rounded-full bg-warm ring-4 ring-surface-warm"
+                  />
+
                   <div className="flex items-start justify-between gap-3 md:flex-col md:justify-start">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/60">
-                      {exp.period}
-                    </span>
+                    <span className="text-sm font-medium text-warm">{exp.period}</span>
                     {exp.current && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-emerald-300">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                         {t.experience.current}
                       </span>
@@ -784,19 +890,17 @@ function Portfolio() {
                   </div>
 
                   <div>
-                    <div className="flex items-start justify-between gap-4">
+                    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
                       <div>
-                        <h3 className="font-display text-xl font-semibold text-white">{exp.role}</h3>
-                        <p className="mt-1 text-sm text-accent">{exp.company}</p>
+                        <h3 className="font-display text-2xl text-white">{exp.role}</h3>
+                        <p className="mt-1 text-sm font-medium text-accent-soft">{exp.company}</p>
                       </div>
                       {exp.location && (
-                        <span className="hidden text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55 md:block">
-                          {exp.location}
-                        </span>
+                        <span className="text-sm text-white/55 md:pt-1.5">{exp.location}</span>
                       )}
                     </div>
 
-                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70">
+                    <p className="mt-4 max-w-2xl text-balance text-sm leading-relaxed text-white/70">
                       {exp.description}
                     </p>
 
@@ -804,110 +908,112 @@ function Portfolio() {
                       {exp.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-white/70"
+                          className="rounded-full bg-surface-warm-raised px-3 py-1 text-xs text-white/70"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
         <ContactSection />
-
-        <footer className="border-t border-white/5 py-10">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center">
-            <div>
-              <p className="font-display text-lg font-semibold text-white">NAY Shaiffi</p>
-              <p className="mt-1 text-sm text-white/60">QA Engineer · Antananarivo, Madagascar</p>
-            </div>
-
-            <div className="flex items-center gap-5">
-              <a
-                href="https://github.com/nay2408"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="text-white/55 transition hover:text-white"
-              >
-                <Github size={18} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/shaiffi-nay-747870399"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="text-white/55 transition hover:text-white"
-              >
-                <Linkedin size={18} />
-              </a>
-              <button
-                onClick={() => scrollToSection('home')}
-                className="inline-flex items-center gap-1.5 text-sm text-white/65 transition hover:text-white"
-              >
-                {t.footer.backToTop}
-                <ArrowUpRight size={14} className="-rotate-45" />
-              </button>
-            </div>
-          </div>
-        </footer>
       </main>
 
-      {showVideoModal && (
+      <footer className="border-t border-white/10 bg-surface-page py-10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 lg:flex-row lg:items-start lg:justify-between">
+          <div>
+            <p className="font-display text-xl text-white">NAY Shaiffi</p>
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-white/70">
+              <span>{t.hero.role}</span>
+              <span aria-hidden="true" className="text-white/30">
+                ·
+              </span>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex min-h-[44px] items-center text-accent-soft underline-offset-4 transition hover:text-accent hover:underline"
+              >
+                {CONTACT_EMAIL}
+              </a>
+            </p>
+            <p className="mt-1 text-sm text-white/50">
+              © {currentYear} NAY Shaiffi · {t.footer.rights}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <a
+              href="https://github.com/nay2408"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="grid h-11 w-11 place-items-center rounded-lg border border-white/10 text-white/65 transition hover:border-warm/50 hover:text-warm"
+            >
+              <Github size={18} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/shaiffi-nay-747870399"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="grid h-11 w-11 place-items-center rounded-lg border border-white/10 text-white/65 transition hover:border-warm/50 hover:text-warm"
+            >
+              <Linkedin size={18} />
+            </a>
+            <button
+              onClick={() => setShowLegalModal(true)}
+              className="inline-flex min-h-[44px] items-center rounded-full px-4 text-sm text-white/65 transition hover:text-warm-soft"
+            >
+              {t.footer.legal}
+            </button>
+            <button
+              onClick={() => scrollToSection('home')}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-accent/25 px-4 text-sm text-accent-soft transition hover:border-accent/60 hover:text-white"
+            >
+              {t.footer.backToTop}
+              <ArrowUpRight size={14} className="-rotate-45" />
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      {showLegalModal && (
         <div
-          className="fixed inset-0 z-[100] flex animate-fade-in items-center justify-center bg-ink-950/90 p-4 backdrop-blur-md"
-          onClick={() => setShowVideoModal(false)}
+          className="fixed inset-0 z-[100] flex animate-fade-in items-center justify-center bg-surface-page/90 p-4 backdrop-blur-md"
+          onClick={() => setShowLegalModal(false)}
           role="dialog"
           aria-modal="true"
-          aria-label={t.video.aria}
+          aria-labelledby="legal-title"
         >
           <div
-            className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-ink-900 shadow-2xl"
+            className="relative w-full max-w-lg rounded-xl border border-white/10 bg-surface-card p-6 shadow-2xl md:p-8"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-              <div className="flex items-center gap-3">
-                <span className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/[0.04] text-accent">
-                  <Code2 size={17} />
-                </span>
-                <div>
-                  <h3 className="font-display text-base font-semibold text-white">
-                    {t.video.title}
-                  </h3>
-                  <p className="text-xs font-medium text-white/60">{t.video.subtitle}</p>
-                </div>
-              </div>
+            <div className="flex items-start justify-between gap-4">
+              <h3 id="legal-title" className="font-display text-2xl text-white">
+                {t.footer.legalTitle}
+              </h3>
               <button
-                onClick={() => setShowVideoModal(false)}
-                className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-white/65 transition hover:border-white/20 hover:text-white"
-                aria-label={t.video.close}
+                onClick={() => setShowLegalModal(false)}
+                className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-lg border border-white/10 text-white/65 transition hover:border-white/20 hover:text-white"
+                aria-label={t.footer.close}
               >
                 <X size={18} />
               </button>
             </div>
-
-            <div className="p-4 md:p-6">
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-black">
-                <video
-                  src="/demonstration.mp4"
-                  controls
-                  autoPlay
-                  muted
-                  playsInline
-                  preload="metadata"
-                  onEnded={() => setShowVideoModal(false)}
-                  className="w-full"
-                />
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-white/65">
-                <span className="font-medium text-white">{t.video.note}</span>{' '}
-                {t.video.noteText}
-              </p>
-            </div>
+            <p className="mt-4 text-balance text-sm leading-relaxed text-white/70">
+              {t.footer.legalBody}
+            </p>
+            <button
+              onClick={() => setShowLegalModal(false)}
+              className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-white/80 transition hover:border-white/30 hover:text-white"
+            >
+              {t.footer.close}
+            </button>
           </div>
         </div>
       )}

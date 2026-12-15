@@ -26,6 +26,37 @@ export default function LanguageProvider({ children }) {
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute('content', meta.description);
 
+    const setMetaContent = (selector, attribute, key, content) => {
+      let tag = document.head.querySelector(selector);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attribute, key);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', content);
+    };
+
+    setMetaContent('meta[property="og:title"]', 'property', 'og:title', meta.title);
+    setMetaContent(
+      'meta[property="og:description"]',
+      'property',
+      'og:description',
+      meta.description
+    );
+    setMetaContent(
+      'meta[property="og:locale"]',
+      'property',
+      'og:locale',
+      lang === 'en' ? 'en_US' : 'fr_FR'
+    );
+    setMetaContent('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
+    setMetaContent(
+      'meta[name="twitter:description"]',
+      'name',
+      'twitter:description',
+      meta.description
+    );
+
     window.localStorage.setItem(STORAGE_KEY, lang);
   }, [lang]);
 
