@@ -19,35 +19,40 @@
 }
 
 :root {
-  /* Surfaces (60 %) — neutre + zone froide + zone chaude */
-  --surface-page: 6 7 10;
-  --surface-section: 11 18 33;
-  --surface-warm: 30 19 15;
-  --surface-warm-raised: 48 32 26;
-  --surface-card: 23 27 39;
-  --surface-raised: 31 36 51;
+  /* Palette : warm umber #2B15DD, cream #E1E6D2, galaxy cyan #2DE2E6 */
+  --brand: 43 21 221;
+  --cream: 225 230 210;
+  --cyan: 45 226 230;
 
-  /* Papier (30 %) */
-  --paper: 243 239 230;
-  --paper-card: 252 250 245;
-  --paper-ink: 27 26 23;
-  --paper-muted: 82 77 68;
+  /* Surfaces neutres graphite (60 %) */
+  --surface-page: 10 10 11;
+  --surface-section: 17 17 19;
+  --surface-accent: 26 26 29;
+  --surface-accent-raised: 38 38 43;
+  --surface-card: 28 28 32;
+  --surface-raised: 40 40 46;
 
-  /* Accent principal + accent chaud (10 %) */
-  --accent: 138 164 255;
-  --accent-soft: 181 196 255;
-  --accent-dim: 98 120 204;
-  --warm: 233 137 91;
-  --warm-soft: 246 183 151;
-  --warm-deep: 154 69 36;
+  /* Papier crème (30 %) */
+  --paper: 225 230 210;
+  --paper-card: 237 240 226;
+  --paper-ink: 27 27 30;
+  --paper-muted: 79 79 71;
 
-  /* Couleurs sémantiques par catégorie */
-  --cat-manual: 125 211 252;
-  --cat-manual-deep: 12 101 125;
-  --cat-api: 196 181 253;
-  --cat-api-deep: 91 63 166;
-  --cat-automation: 245 201 107;
-  --cat-automation-deep: 138 90 5;
+  /* Accents (10 %) */
+  --accent: 43 21 221;
+  --accent-soft: 166 156 255;
+  --accent-hover: 58 40 240;
+  --accent-dim: 107 90 240;
+  --cyan-soft: 143 243 245;
+  --cyan-deep: 5 118 124;
+
+  /* Couleurs sémantiques par catégorie (déclinaisons de la palette) */
+  --cat-manual: 45 226 230;
+  --cat-manual-deep: 5 118 124;
+  --cat-api: 166 156 255;
+  --cat-api-deep: 43 21 221;
+  --cat-automation: 225 230 210;
+  --cat-automation-deep: 74 72 96;
 }
 
 @layer base {
@@ -60,12 +65,12 @@
 
   body {
     background-color: rgb(var(--surface-page));
-    color: #e8eaf0;
+    color: rgb(var(--cream));
   }
 
   ::selection {
-    background-color: rgb(var(--accent) / 0.35);
-    color: #ffffff;
+    background-color: rgb(var(--cyan) / 0.3);
+    color: rgb(var(--surface-page));
   }
 
   a:focus-visible,
@@ -74,7 +79,7 @@
   textarea:focus-visible,
   select:focus-visible,
   [tabindex]:not([tabindex='-1']):focus-visible {
-    outline: 2px solid rgb(var(--accent));
+    outline: 2px solid rgb(var(--cyan));
     outline-offset: 3px;
   }
 
@@ -84,7 +89,7 @@
   .bg-paper textarea:focus-visible,
   .bg-paper select:focus-visible,
   .bg-paper [tabindex]:not([tabindex='-1']):focus-visible {
-    outline-color: rgb(var(--warm-deep));
+    outline-color: rgb(var(--accent));
   }
 }
 

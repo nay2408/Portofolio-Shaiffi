@@ -7,11 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
+        white: 'rgb(var(--cream) / <alpha-value>)',
         surface: {
           page: 'rgb(var(--surface-page) / <alpha-value>)',
           section: 'rgb(var(--surface-section) / <alpha-value>)',
-          warm: 'rgb(var(--surface-warm) / <alpha-value>)',
-          'warm-raised': 'rgb(var(--surface-warm-raised) / <alpha-value>)',
+          accent: 'rgb(var(--surface-accent) / <alpha-value>)',
+          'accent-raised': 'rgb(var(--surface-accent-raised) / <alpha-value>)',
           card: 'rgb(var(--surface-card) / <alpha-value>)',
           raised: 'rgb(var(--surface-raised) / <alpha-value>)',
         },
@@ -25,12 +26,14 @@ export default {
           DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
           soft: 'rgb(var(--accent-soft) / <alpha-value>)',
           dim: 'rgb(var(--accent-dim) / <alpha-value>)',
+          hover: 'rgb(var(--accent-hover) / <alpha-value>)',
         },
-        warm: {
-          DEFAULT: 'rgb(var(--warm) / <alpha-value>)',
-          soft: 'rgb(var(--warm-soft) / <alpha-value>)',
-          deep: 'rgb(var(--warm-deep) / <alpha-value>)',
+        cyan: {
+          DEFAULT: 'rgb(var(--cyan) / <alpha-value>)',
+          soft: 'rgb(var(--cyan-soft) / <alpha-value>)',
+          deep: 'rgb(var(--cyan-deep) / <alpha-value>)',
         },
+        cream: 'rgb(var(--cream) / <alpha-value>)',
         cat: {
           manual: 'rgb(var(--cat-manual) / <alpha-value>)',
           'manual-deep': 'rgb(var(--cat-manual-deep) / <alpha-value>)',

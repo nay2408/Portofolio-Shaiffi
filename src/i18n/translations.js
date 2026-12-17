@@ -97,6 +97,20 @@ export const translations = {
         'Checklists structurées',
       ],
     },
+    method: {
+      title: 'Ce que je vérifie systématiquement',
+      lead: 'Quand je teste une application, je ne me limite pas au parcours nominal. Je cherche en priorité :',
+      items: [
+        'Les données saisies : valeurs limites, champs vides, caractères spéciaux, formats de dates et cohérence entre dates de début et de fin.',
+        'Les parcours et les états : listes vides, filtres sans effet, pagination, retour arrière, doubles clics, session expirée.',
+        "Les droits et la sécurité de base : accès aux pages sans connexion, messages d'erreur qui en disent trop.",
+        "L'affichage : responsive, menu mobile, images qui ne chargent pas, textes tronqués.",
+        'Les langues : traductions incomplètes, formats de dates et de devises, page 404 propre.',
+        "L'accessibilité et le SEO : navigation au clavier, contrastes, titres de page, balises Open Graph.",
+      ],
+      closing:
+        'Les rapports de bug : titre clair, étapes de reproduction, résultat observé et attendu, sévérité, preuve.',
+    },
     projects: {
       label: 'Projets',
       title: 'Études de cas QA.',
@@ -107,21 +121,21 @@ export const translations = {
       cards: {
         manual: {
           category: 'Tests manuels',
-          title: 'Étude de cas — Tests manuels',
+          title: 'Practice Software Testing',
           summary:
-            'À compléter : application publique cible, périmètre de test, checklist et anomalies documentées.',
+            'À compléter : périmètre de test sur Practice Software Testing, checklist et anomalies documentées.',
         },
         api: {
           category: 'Tests d’API',
-          title: 'Étude de cas — Tests d’API',
+          title: 'Restful Booker',
           summary:
-            'À compléter : application publique cible, endpoints testés, scénarios et résultats.',
+            'À compléter : endpoints testés sur Restful Booker, scénarios et résultats.',
         },
         automation: {
           category: 'Automatisation',
-          title: 'Étude de cas — Automatisation',
+          title: 'SauceDemo avec Cypress',
           summary:
-            'À compléter : application publique cible, scénarios automatisés, outil utilisé et résultats.',
+            'À compléter : scénarios automatisés sur SauceDemo avec Cypress et résultats.',
         },
       },
     },
@@ -319,6 +333,20 @@ export const translations = {
         'Structured checklists',
       ],
     },
+    method: {
+      title: 'What I check systematically',
+      lead: 'I go beyond the happy path. I look first for:',
+      items: [
+        'Input validation (boundaries, empty fields, special characters, date consistency).',
+        'User flows and states (empty lists, filters that do nothing, pagination, back button, double clicks, expired sessions).',
+        'Access rights and basic security.',
+        'Responsive layout and mobile navigation.',
+        'Incomplete translations and locale formats.',
+        'Accessibility and SEO basics.',
+      ],
+      closing:
+        'Every bug I report has clear reproduction steps, observed vs. expected results, severity and evidence.',
+    },
     projects: {
       label: 'Projects',
       title: 'QA case studies.',
@@ -329,21 +357,21 @@ export const translations = {
       cards: {
         manual: {
           category: 'Manual testing',
-          title: 'Case study — Manual testing',
+          title: 'Practice Software Testing',
           summary:
-            'To be completed: target public application, test scope, checklist and documented defects.',
+            'To be completed: test scope on Practice Software Testing, checklist and documented defects.',
         },
         api: {
           category: 'API testing',
-          title: 'Case study — API testing',
+          title: 'Restful Booker',
           summary:
-            'To be completed: target public application, tested endpoints, scenarios and results.',
+            'To be completed: endpoints tested on Restful Booker, scenarios and results.',
         },
         automation: {
           category: 'Automation',
-          title: 'Case study — Automation',
+          title: 'SauceDemo with Cypress',
           summary:
-            'To be completed: target public application, automated scenarios, tool used and results.',
+            'To be completed: automated scenarios on SauceDemo with Cypress and results.',
         },
       },
     },
