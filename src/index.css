@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: 'Gilda Display';
-  src: url('/fonts/GildaDisplay-Regular.ttf') format('truetype');
-  font-weight: 400;
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/BricolageGrotesque-latin.woff2') format('woff2');
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
 }
@@ -19,40 +19,39 @@
 }
 
 :root {
-  /* Palette : warm umber #2B15DD, cream #E1E6D2, galaxy cyan #2DE2E6 */
-  --brand: 43 21 221;
-  --cream: 225 230 210;
-  --cyan: 45 226 230;
+  /* Palette : fond clair, texte/sections sombres, secondaire, accent unique, statut */
+  --surface-page: 247 248 250;
+  --surface-section: 21 26 35;
+  --surface-accent: 21 26 35;
+  --surface-accent-raised: 30 37 49;
+  --surface-card: 255 255 255;
+  --surface-raised: 238 241 245;
 
-  /* Surfaces neutres graphite (60 %) */
-  --surface-page: 10 10 11;
-  --surface-section: 17 17 19;
-  --surface-accent: 26 26 29;
-  --surface-accent-raised: 38 38 43;
-  --surface-card: 28 28 32;
-  --surface-raised: 40 40 46;
+  --paper: 247 248 250;
+  --paper-card: 255 255 255;
+  --paper-ink: 21 26 35;
+  --paper-muted: 82 91 107;
 
-  /* Papier crème (30 %) */
-  --paper: 225 230 210;
-  --paper-card: 237 240 226;
-  --paper-ink: 27 27 30;
-  --paper-muted: 79 79 71;
+  --text-primary: 21 26 35;
+  --accent: 36 71 216;
+  --accent-soft: 36 71 216;
+  --accent-hover: 27 57 176;
+  --accent-dim: 110 136 232;
+  --on-accent: 247 248 250;
+  --status: 19 122 82;
+  --on-status: 247 248 250;
+}
 
-  /* Accents (10 %) */
-  --accent: 43 21 221;
-  --accent-soft: 166 156 255;
-  --accent-hover: 58 40 240;
-  --accent-dim: 107 90 240;
-  --cyan-soft: 143 243 245;
-  --cyan-deep: 5 118 124;
-
-  /* Couleurs sémantiques par catégorie (déclinaisons de la palette) */
-  --cat-manual: 45 226 230;
-  --cat-manual-deep: 5 118 124;
-  --cat-api: 166 156 255;
-  --cat-api-deep: 43 21 221;
-  --cat-automation: 225 230 210;
-  --cat-automation-deep: 74 72 96;
+.theme-dark {
+  color: rgb(var(--surface-page));
+  --text-primary: 247 248 250;
+  --surface-card: 30 37 49;
+  --surface-raised: 42 51 66;
+  --accent: 124 155 255;
+  --accent-soft: 124 155 255;
+  --accent-hover: 156 180 255;
+  --accent-dim: 90 125 240;
+  --on-accent: 21 26 35;
 }
 
 @layer base {
@@ -65,12 +64,13 @@
 
   body {
     background-color: rgb(var(--surface-page));
-    color: rgb(var(--cream));
+    color: rgb(var(--text-primary));
+    font-size: 16px;
   }
 
   ::selection {
-    background-color: rgb(var(--cyan) / 0.3);
-    color: rgb(var(--surface-page));
+    background-color: rgb(var(--accent) / 0.25);
+    color: rgb(var(--text-primary));
   }
 
   a:focus-visible,
@@ -79,7 +79,7 @@
   textarea:focus-visible,
   select:focus-visible,
   [tabindex]:not([tabindex='-1']):focus-visible {
-    outline: 2px solid rgb(var(--cyan));
+    outline: 2px solid rgb(var(--accent));
     outline-offset: 3px;
   }
 

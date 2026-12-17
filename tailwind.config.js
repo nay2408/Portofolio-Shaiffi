@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        white: 'rgb(var(--cream) / <alpha-value>)',
+        white: 'rgb(var(--text-primary) / <alpha-value>)',
         surface: {
           page: 'rgb(var(--surface-page) / <alpha-value>)',
           section: 'rgb(var(--surface-section) / <alpha-value>)',
@@ -28,24 +28,19 @@ export default {
           dim: 'rgb(var(--accent-dim) / <alpha-value>)',
           hover: 'rgb(var(--accent-hover) / <alpha-value>)',
         },
-        cyan: {
-          DEFAULT: 'rgb(var(--cyan) / <alpha-value>)',
-          soft: 'rgb(var(--cyan-soft) / <alpha-value>)',
-          deep: 'rgb(var(--cyan-deep) / <alpha-value>)',
+        status: {
+          DEFAULT: 'rgb(var(--status) / <alpha-value>)',
         },
-        cream: 'rgb(var(--cream) / <alpha-value>)',
-        cat: {
-          manual: 'rgb(var(--cat-manual) / <alpha-value>)',
-          'manual-deep': 'rgb(var(--cat-manual-deep) / <alpha-value>)',
-          api: 'rgb(var(--cat-api) / <alpha-value>)',
-          'api-deep': 'rgb(var(--cat-api-deep) / <alpha-value>)',
-          automation: 'rgb(var(--cat-automation) / <alpha-value>)',
-          'automation-deep': 'rgb(var(--cat-automation-deep) / <alpha-value>)',
-        },
+        'on-accent': 'rgb(var(--on-accent) / <alpha-value>)',
+        'on-status': 'rgb(var(--on-status) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['"Source Sans 3"', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-        display: ['"Gilda Display"', 'Georgia', '"Times New Roman"', 'serif'],
+        display: ['"Bricolage Grotesque"', '"Segoe UI"', 'Arial', 'sans-serif'],
+      },
+      fontSize: {
+        xs: ['0.875rem', { lineHeight: '1.25rem' }],
+        sm: ['1rem', { lineHeight: '1.5rem' }],
       },
       keyframes: {
         'fade-in': {

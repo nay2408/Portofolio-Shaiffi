@@ -115,8 +115,9 @@ export const translations = {
       label: 'Projets',
       title: 'Études de cas QA.',
       description:
-        'Trois études de cas sur des applications de pratique publiques : tests manuels, tests d’API et automatisation.',
+        'Deux études de cas sur des applications de pratique publiques : tests d’API et automatisation.',
       badgeTodo: 'À compléter',
+      resultBadge: 'Résultat réel',
       visualTodo: 'Visuel à compléter',
       cards: {
         manual: {
@@ -129,13 +130,13 @@ export const translations = {
           category: 'Tests d’API',
           title: 'Restful Booker',
           summary:
-            'À compléter : endpoints testés sur Restful Booker, scénarios et résultats.',
+            '12 requêtes exécutées sur Restful Booker : 21 assertions, 0 échec en 6,2 s — authentification, CRUD réservation, filtres et cas négatifs.',
         },
         automation: {
           category: 'Automatisation',
           title: 'SauceDemo avec Cypress',
           summary:
-            'À compléter : scénarios automatisés sur SauceDemo avec Cypress et résultats.',
+            '16 tests Cypress 14.5.4 exécutés sur SauceDemo : 16 réussis, 0 échec en 33 s — connexion, catalogue et tris, panier et checkout.',
         },
       },
     },
@@ -351,8 +352,9 @@ export const translations = {
       label: 'Projects',
       title: 'QA case studies.',
       description:
-        'Three case studies on public practice applications: manual testing, API testing and automation.',
+        'Two case studies on public practice applications: API testing and automation.',
       badgeTodo: 'To be completed',
+      resultBadge: 'Verified run',
       visualTodo: 'Visual to be completed',
       cards: {
         manual: {
@@ -365,13 +367,13 @@ export const translations = {
           category: 'API testing',
           title: 'Restful Booker',
           summary:
-            'To be completed: endpoints tested on Restful Booker, scenarios and results.',
+            '12 requests executed on Restful Booker: 21 assertions, 0 failed in 6.2 s — authentication, booking CRUD, filters and negative cases.',
         },
         automation: {
           category: 'Automation',
           title: 'SauceDemo with Cypress',
           summary:
-            'To be completed: automated scenarios on SauceDemo with Cypress and results.',
+            '16 Cypress 14.5.4 tests executed on SauceDemo: 16 passing, 0 failing in 33 s — login, catalog and sorting, cart and checkout.',
         },
       },
     },

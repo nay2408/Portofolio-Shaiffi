@@ -30,9 +30,9 @@ export default function LanguageSwitcher({ className = '' }) {
             aria-pressed={isActive}
             aria-label={language.label}
             title={language.label}
-            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card ${
+            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card ${
               isActive
-                ? 'bg-accent text-white'
+                ? 'bg-accent text-on-accent'
                 : 'text-white/60 hover:text-white'
             }`}
           >

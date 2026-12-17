@@ -1,0 +1,13 @@
+{
+  "name": "saucedemo-cypress-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tests E2E Cypress sur l'application publique de pratique SauceDemo",
+  "scripts": {
+    "test": "cypress run",
+    "test:open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "^14.0.0"
+  }
+}
