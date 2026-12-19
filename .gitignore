@@ -1,4 +1,4 @@
-# Logs
+﻿# Logs
 logs
 *.log
 npm-debug.log*
@@ -22,3 +22,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local scratch, captures and exported PDFs (kept locally, not versioned)
+/*.png
+/*.pdf
+/*.txt
+/essais *.png
+/Affiche minimaliste de CV QA Engineer.png
+
+# macOS metadata and raw design pack
+._*
+/amélioration_design/

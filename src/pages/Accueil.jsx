@@ -265,7 +265,7 @@ export function ContactSection() {
                 </div>
 
                 <a
-                  href="/CV-Nay-Shaiffi-2025.pdf"
+                  href="/CV-Nay-Shaiffi-2026.pdf"
                   download
                   className="mt-4 flex min-h-[44px] items-center gap-4 rounded-lg border border-accent/70 bg-accent/15 px-4 py-3.5 transition hover:bg-accent/25"
                 >
@@ -629,7 +629,7 @@ function Portfolio() {
                     />
                   </button>
                   <a
-                    href="/CV-Nay-Shaiffi-2025.pdf"
+                    href="/CV-Nay-Shaiffi-2026.pdf"
                     download
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-accent/35 px-6 py-3.5 text-sm font-medium text-accent-soft transition hover:border-accent/60 hover:text-white"
                   >
