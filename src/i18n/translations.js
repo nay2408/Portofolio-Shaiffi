@@ -115,7 +115,7 @@ export const translations = {
       label: 'Projets',
       title: 'Études de cas QA.',
       description:
-        'Deux études de cas sur des applications de pratique publiques : tests d’API et automatisation.',
+        'Trois études de cas sur des applications de pratique publiques : tests manuels, tests d’API et automatisation.',
       badgeTodo: 'À compléter',
       resultBadge: 'Résultat réel',
       visualTodo: 'Visuel à compléter',
@@ -124,7 +124,7 @@ export const translations = {
           category: 'Tests manuels',
           title: 'Practice Software Testing',
           summary:
-            'À compléter : périmètre de test sur Practice Software Testing, checklist et anomalies documentées.',
+            '8 cas exécutés sur Practice Software Testing : 7 OK, 1 anomalie d’affichage mobile à 390 px — connexion, formulaire, inputs et page 404.',
         },
         api: {
           category: 'Tests d’API',
@@ -352,7 +352,7 @@ export const translations = {
       label: 'Projects',
       title: 'QA case studies.',
       description:
-        'Two case studies on public practice applications: API testing and automation.',
+        'Three case studies on public practice applications: manual testing, API testing and automation.',
       badgeTodo: 'To be completed',
       resultBadge: 'Verified run',
       visualTodo: 'Visual to be completed',
@@ -361,7 +361,7 @@ export const translations = {
           category: 'Manual testing',
           title: 'Practice Software Testing',
           summary:
-            'To be completed: test scope on Practice Software Testing, checklist and documented defects.',
+            '8 cases executed on Practice Software Testing: 7 OK, 1 mobile display issue at 390 px — login, form, inputs and 404 page.',
         },
         api: {
           category: 'API testing',

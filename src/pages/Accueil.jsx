@@ -32,6 +32,7 @@ const CONTACT_EMAIL = 'shaiffinay07@gmail.com';
 const NAV_ITEMS = ['home', 'about', 'skills', 'projets', 'experience', 'contact'];
 
 const PROJECT_CARDS = [
+  { key: 'manual', visual: '/projects/practice-software-testing.webp', done: true, accent: 'text-accent', chip: 'bg-accent/10', dot: 'bg-accent' },
   { key: 'api', visual: '/projects/restful-booker.webp', done: true, accent: 'text-accent', chip: 'bg-accent/10', dot: 'bg-accent' },
   { key: 'automation', visual: '/projects/saucedemo-cypress.webp', done: true, accent: 'text-accent', chip: 'bg-accent/10', dot: 'bg-accent' },
 ];
@@ -846,7 +847,7 @@ function Portfolio() {
               description={t.projects.description}
             />
 
-            <div className="reveal grid gap-5 md:grid-cols-2">
+            <div className="reveal grid gap-5 md:grid-cols-3">
               {PROJECT_CARDS.map((item) => {
                 const card = t.projects.cards[item.key];
                 return (
