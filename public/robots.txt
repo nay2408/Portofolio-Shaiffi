@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nay-shaiffi-portfolio-professionnel.vercel.app/sitemap.xml
+Sitemap: https://nay-qa.vercel.app/sitemap.xml
