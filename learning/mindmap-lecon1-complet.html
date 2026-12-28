@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Mindmap complète — Concevoir des tests comme un testeur (Jour 1)</title>
+<style>
+  @font-face { font-family: 'Bricolage Grotesque'; src: url('../public/fonts/BricolageGrotesque-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: 'Source Sans 3'; src: url('../public/fonts/SourceSans3-VariableFont_wght.ttf') format('truetype'); font-weight: 200 900; font-display: swap; }
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #F7F8FA; color: #151A23; font-family: 'Source Sans 3', Arial, sans-serif; }
+  .canvas { position: relative; width: 297mm; height: 210mm; overflow: hidden; background: #F7F8FA; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(21,26,35,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(21,26,35,0.03) 1px, transparent 1px); background-size: 13mm 13mm; }
+  svg.lines { position: absolute; inset: 0; width: 297mm; height: 210mm; }
+  .card { position: absolute; background: #fff; border: 0.32mm solid #D9DEE7; border-radius: 2.4mm; padding: 2.7mm 3mm 2.4mm; box-shadow: 0 1mm 2.4mm rgba(21,26,35,0.07); }
+  .card::before { content: ''; position: absolute; left: 3mm; top: 0; width: 13mm; height: 0.75mm; border-radius: 0 0 1mm 1mm; background: #2447D8; }
+  .card h2 { font-family: 'Bricolage Grotesque', Arial, sans-serif; font-size: 9.4pt; line-height: 1.13; margin: 0 0 1.4mm; color: #151A23; letter-spacing: -0.1pt; }
+  .card h2 em { font-style: normal; color: #2447D8; }
+  .card p, .card li { font-size: 7.35pt; line-height: 1.28; color: #525B6B; margin: 0; }
+  .card ul { margin: 0; padding-left: 3.1mm; }
+  .card li { margin-bottom: 0.55mm; }
+  .card li::marker { color: #2447D8; }
+  .card strong { color: #151A23; font-weight: 650; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 4.2mm; height: 4.2mm; border-radius: 50%; background: #2447D8; color: #F7F8FA; font-size: 6.4pt; font-weight: 700; margin-right: 1.1mm; vertical-align: 0.35mm; font-family: 'Bricolage Grotesque', Arial, sans-serif; }
+  .savais { margin-top: 1.3mm; padding: 1.4mm 1.8mm; border-radius: 1.5mm; background: #151A23; color: #F7F8FA; font-size: 7.15pt; line-height: 1.3; }
+  .savais b { color: #7C9BFF; }
+  .example { margin-top: 1.1mm; padding: 1.2mm 1.7mm; border-radius: 1.4mm; background: #F1F4F9; color: #2447D8; font-size: 7.15pt; line-height: 1.25; font-weight: 600; }
+  .example b { color: #151A23; }
+  .flow { display: flex; align-items: center; gap: 1.2mm; margin: 1.2mm 0; }
+  .flow span { flex: 1; text-align: center; background: #F1F4F9; border: 0.25mm solid #D9DEE7; border-radius: 1.4mm; padding: 1mm 0.8mm; font-size: 6.9pt; font-weight: 650; color: #151A23; line-height: 1.15; }
+  .flow i { font-style: normal; color: #2447D8; font-weight: 700; font-size: 8pt; }
+  .vocab { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55mm 2.2mm; }
+  .vocab div { font-size: 7.1pt; line-height: 1.24; color: #525B6B; }
+  .vocab b { color: #151A23; font-weight: 650; }
+  .table { width: 100%; border-collapse: collapse; margin-top: 0.6mm; }
+  .table td { padding: 0.45mm 0; font-size: 6.85pt; line-height: 1.2; color: #525B6B; vertical-align: top; border-bottom: 0.18mm solid #EDF0F4; }
+  .table td:first-child { width: 6.5mm; color: #2447D8; font-weight: 700; }
+  .table td:last-child { text-align: right; color: #151A23; font-weight: 600; white-space: nowrap; }
+  .badge { display: inline-block; margin-top: 1.1mm; border: 0.25mm solid #2447D8; background: #EEF2FF; color: #2447D8; border-radius: 6mm; padding: 0.65mm 1.9mm; font-size: 6.5pt; font-weight: 700; }
+  .center { position: absolute; left: 95mm; top: 9mm; width: 105mm; height: 62mm; border-radius: 4.5mm; background: #151A23; color: #F7F8FA; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 4mm 5mm; box-shadow: 0 2mm 5mm rgba(21,26,35,0.22); border: 0.4mm solid #2447D8; }
+  .center .kicker { font-size: 6.9pt; letter-spacing: 1.1pt; text-transform: uppercase; color: #7C9BFF; font-weight: 700; margin-bottom: 1.2mm; }
+  .center h1 { font-family: 'Bricolage Grotesque', Arial, sans-serif; font-size: 16pt; line-height: 1.03; margin: 0; color: #F7F8FA; letter-spacing: -0.2pt; }
+  .center .sub { font-size: 8pt; line-height: 1.28; color: #C9D0DC; margin-top: 1.7mm; }
+  .center .pills { display: flex; gap: 1.5mm; margin-top: 2.2mm; }
+  .center .pill { background: #2447D8; color: #F7F8FA; border-radius: 8mm; padding: 0.85mm 2.8mm; font-size: 6.8pt; font-weight: 700; letter-spacing: 0.25pt; }
+  .center .pill.alt { background: #F7F8FA; color: #151A23; }
+  .tall h2 { margin-bottom: 1.7mm; }
+  .tall p, .tall li { font-size: 6.85pt; line-height: 1.3; }
+  .tall ul { padding-left: 3.3mm; }
+  .tall li { margin-bottom: 0.75mm; }
+  .where { display: grid; grid-template-columns: 1fr; gap: 0.7mm; margin-top: 1mm; }
+  .where div { font-size: 6.7pt; line-height: 1.25; color: #525B6B; }
+  .where b { color: #151A23; }
+  .url { color: #2447D8; font-weight: 650; font-size: 6.8pt; }
+  .revise { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7mm 2.2mm; margin-top: 1mm; }
+  .revise span { font-size: 6.7pt; line-height: 1.25; color: #525B6B; }
+  .revise b { color: #151A23; }
+  .remember { margin-top: 1.3mm; padding: 1.3mm 1.7mm; border-radius: 1.4mm; background: #F1F4F9; font-size: 7pt; line-height: 1.28; color: #151A23; }
+  .remember b { color: #2447D8; }
+  .legend { position: absolute; left: 95mm; top: 198mm; width: 105mm; text-align: center; font-size: 6.2pt; color: #8A93A3; letter-spacing: 0.4pt; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+  <svg class="lines" viewBox="0 0 1122 794" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="none" stroke-linecap="round" stroke="#2447D8" stroke-width="2.2">
+      <path d="M 348 160 C 300 120, 275 100, 260 95"/>
+      <path d="M 348 200 C 305 195, 285 198, 260 205"/>
+      <path d="M 348 300 C 305 300, 280 300, 260 300"/>
+      <path d="M 348 420 C 305 440, 280 470, 260 560"/>
+      <path d="M 774 160 C 820 120, 845 100, 860 95"/>
+      <path d="M 774 200 C 815 205, 835 215, 860 230"/>
+      <path d="M 774 300 C 815 300, 840 310, 860 350"/>
+      <path d="M 774 420 C 815 450, 840 490, 860 555"/>
+      <path d="M 470 265 C 470 310, 440 340, 430 360"/>
+      <path d="M 652 265 C 652 310, 680 340, 690 360"/>
+    </g>
+    <g fill="#2447D8">
+      <circle cx="348" cy="160" r="3.6"/><circle cx="348" cy="200" r="3.6"/><circle cx="348" cy="300" r="3.6"/><circle cx="348" cy="420" r="3.6"/>
+      <circle cx="774" cy="160" r="3.6"/><circle cx="774" cy="200" r="3.6"/><circle cx="774" cy="300" r="3.6"/><circle cx="774" cy="420" r="3.6"/>
+    </g>
+  </svg>
+
+  <!-- COLONNE GAUCHE -->
+  <section class="card" style="left: 7mm; top: 7mm; width: 86mm; height: 48mm;">
+    <h2><span class="num">1</span>Mindset : penser en <em>risques</em></h2>
+    <ul>
+      <li>Tester = <strong>réduire le risque</strong>, pas tout vérifier.</li>
+      <li><strong>Risque = impact × probabilité</strong> : on priorise ce qui coûte le plus cher.</li>
+      <li>Avant de cliquer : <strong>quoi peut casser ?</strong> quelles données ? quelles limites ? quel résultat attendu (oracle) ?</li>
+      <li>Un test réussi ne prouve pas l’absence de bugs.</li>
+    </ul>
+    <div class="savais"><b>Le savais-tu ?</b> Tester montre la <b>présence</b> de défauts, jamais leur absence (Dijkstra). 100 % de tests verts ≠ 0 bug.</div>
+  </section>
+
+  <section class="card" style="left: 7mm; top: 59mm; width: 86mm; height: 42mm;">
+    <h2><span class="num">2</span>Erreur → Défaut → Défaillance</h2>
+    <div class="flow"><span>Erreur<br/>humaine</span><i>→</i><span>Défaut<br/>dans le code / la spec</span><i>→</i><span>Défaillance<br/>observée à l’exécution</span></div>
+    <ul>
+      <li>Un <strong>défaut</strong> peut ne jamais se voir s’il n’est pas exécuté.</li>
+      <li>Origine possible : exigence, conception, code, données, environnement.</li>
+      <li>Un bug peut venir d’une <strong>exigence fausse</strong>, pas seulement du code.</li>
+    </ul>
+  </section>
+
+  <section class="card" style="left: 7mm; top: 105mm; width: 86mm; height: 55mm;">
+    <h2><span class="num">3</span>Vocabulaire essentiel</h2>
+    <div class="vocab">
+      <div><b>Condition de test</b> : ce que je veux vérifier.</div>
+      <div><b>Cas de test</b> : étapes + données + attendu.</div>
+      <div><b>Jeu de données</b> : valeurs utilisées.</div>
+      <div><b>Oracle</b> : source du résultat correct.</div>
+      <div><b>Attendu</b> : ce qui doit se produire.</div>
+      <div><b>Observé</b> : ce qui se produit vraiment.</div>
+      <div><b>Cas positif</b> : parcours normal.</div>
+      <div><b>Cas négatif</b> : situation d’erreur.</div>
+      <div><b>Couverture</b> : ce que mes tests vérifient.</div>
+      <div><b>Traçabilité</b> : condition ↔ cas de test.</div>
+    </div>
+  </section>
+
+  <section class="card" style="left: 7mm; top: 164mm; width: 86mm; height: 39mm;">
+    <h2><span class="num">4</span>À ne pas oublier</h2>
+    <ul>
+      <li>Un test sans <strong>résultat attendu</strong> n’est pas un test.</li>
+      <li>Une <strong>couverture 100 %</strong> ne garantit pas la qualité.</li>
+      <li>Penser aussi aux <strong>cas négatifs</strong> et aux données limites.</li>
+      <li>Un bug = fait <strong>reproductible + preuve</strong>, pas une opinion.</li>
+    </ul>
+  </section>
+
+  <!-- CENTRE -->
+  <div class="center">
+    <div class="kicker">Semaine 1 · Jour 1 · Version complète</div>
+    <h1>Concevoir des tests<br/>comme un testeur</h1>
+    <div class="sub">Comprendre le risque, choisir ses données, définir l’attendu,<br/>pratiquer sur de vraies pages et mémoriser par rappel actif.</div>
+    <div class="pills"><span class="pill">Théorie</span><span class="pill alt">Pratique</span><span class="pill">Mémorisation</span></div>
+  </div>
+
+  <!-- COLONNE DROITE -->
+  <section class="card" style="left: 204mm; top: 7mm; width: 86mm; height: 48mm;">
+    <h2><span class="num">5</span>Partition d’équivalence</h2>
+    <ul>
+      <li>Découper les données en <strong>classes</strong> qui produisent le même comportement.</li>
+      <li>Une seule valeur représentative par classe suffit.</li>
+    </ul>
+    <div class="example"><b>Ex. champ 1–10 :</b> valide <b>5</b> · invalides <b>0</b>, <b>11</b>, <b>abc</b></div>
+  </section>
+
+  <section class="card" style="left: 204mm; top: 59mm; width: 86mm; height: 43mm;">
+    <h2><span class="num">6</span>Valeurs limites</h2>
+    <ul>
+      <li>Les bugs se cachent aux <strong>frontières</strong>.</li>
+      <li>Tester <strong>min−1, min, min+1</strong> et <strong>max−1, max, max+1</strong>.</li>
+    </ul>
+    <div class="example"><b>Ex. 1–100 :</b> 0, 1, 2 · 99, 100, 101<br/><b>Texte :</b> vide, 1 car., max, max+1</div>
+  </section>
+
+  <section class="card" style="left: 204mm; top: 106mm; width: 86mm; height: 40mm;">
+    <h2><span class="num">7</span>Cas négatifs</h2>
+    <ul>
+      <li>Champs vides, mauvais format, caractères spéciaux, casse, espaces.</li>
+      <li>Mauvais login, accès sans droit, double clic, session expirée.</li>
+      <li><strong>Attendu :</strong> message clair, pas de plantage, pas d’accès.</li>
+    </ul>
+  </section>
+
+  <section class="card" style="left: 204mm; top: 150mm; width: 86mm; height: 53mm;">
+    <h2><span class="num">8</span>Application : page Login</h2>
+    <p><strong>practice</strong> / <strong>SuperSecretPassword!</strong></p>
+    <table class="table">
+      <tr><td>L1</td><td>Login valide</td><td>Zone sécurisée</td></tr>
+      <tr><td>L2</td><td>Password invalide</td><td>Erreur, pas d’accès</td></tr>
+      <tr><td>L3</td><td>Username invalide</td><td>Erreur, pas d’accès</td></tr>
+      <tr><td>L4</td><td>Champs vides</td><td>Validation, pas d’accès</td></tr>
+      <tr><td>L5</td><td>Espaces avant/après</td><td>À observer et noter</td></tr>
+      <tr><td>L6</td><td>Mauvaise casse</td><td>Erreur, pas d’accès</td></tr>
+    </table>
+    <span class="badge">À exécuter → noter Statut + Observé</span>
+  </section>
+
+  <!-- BAS CENTRE : PRATIQUE + MEMOIRE -->
+  <section class="card tall" style="left: 95mm; top: 75mm; width: 51mm; height: 121mm;">
+    <h2><span class="num">9</span>Où et comment pratiquer ?</h2>
+    <p><strong>Terrain :</strong> Practice Software Testing</p>
+    <div class="where">
+      <div><span class="url">practice.expandtesting.com/login</span><br/>L1 → L6 : valide, erreurs, vide, espaces, casse</div>
+      <div><span class="url">/form-validation</span><br/>Champs vides, formats, date, paiement → messages réels</div>
+      <div><span class="url">/inputs</span><br/>Valeurs valides, <b>Display</b> puis <b>Clear</b></div>
+      <div><span class="url">/page-inexistante-qa</span><br/>Vérifier la page 404</div>
+    </div>
+    <div class="example"><b>Méthode :</b> pour chaque cas, écris <b>Données + Étapes + Attendu</b>, exécute, note <b>Observé + Statut</b>. Jamais de résultat inventé.</div>
+    <div class="example"><b>Défi Jour 1 :</b> 6 cas Login prêts (L1–L6) + 1 fiche de bug réelle (M8 header mobile).</div>
+    <p style="margin-top:1.2mm"><strong>Plus tard :</strong> Restful Booker (API), SauceDemo (Cypress), The Internet, OrangeHRM.</p>
+  </section>
+
+  <section class="card tall" style="left: 149mm; top: 75mm; width: 51mm; height: 121mm;">
+    <h2><span class="num">10</span>Comment m’en souvenir ?</h2>
+    <div class="revise">
+      <span><b>Rappel actif :</b> ferme la carte, réécris de mémoire.</span>
+      <span><b>Feynman :</b> explique à voix haute en 3 phrases.</span>
+      <span><b>Flashcards :</b> 1 question / 1 réponse (Anki, Obsidian).</span>
+      <span><b>Journal :</b> 10–15 lignes / jour avec tes mots.</span>
+      <span><b>Refaire :</b> l’exercice sans regarder le corrigé.</span>
+      <span><b>Appliquer :</b> 1 technique sur une nouvelle page.</span>
+    </div>
+    <div class="remember"><b>Rythme espacé :</b> révise la carte à <b>J1</b>, <b>J3</b>, <b>J7</b>, <b>J14</b>, <b>J30</b> — 5 min à chaque fois.</div>
+    <div class="remember"><b>Test ultime :</b> si tu ne peux pas expliquer « partition d’équivalence » ou « valeur limite » à un ami, tu ne l’as pas encore appris.</div>
+    <p style="margin-top:1.2mm"><strong>Dans le fichier :</strong> <span class="url">learning/learning-log.txt</span> (simple téléphone) ou <span class="url">learning/learning-log.md</span>.</p>
+  </section>
+
+  <div class="legend">MINDMAP COMPLÈTE · JOUR 1 — FONDATIONS DE LA CONCEPTION DE TESTS · FR</div>
+</div>
+</body>
+</html>

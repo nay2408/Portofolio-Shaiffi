@@ -12,7 +12,7 @@
 
 @font-face {
   font-family: 'Source Sans 3';
-  src: url('/fonts/SourceSans3-VariableFont_wght.ttf') format('truetype');
+  src: url('/fonts/SourceSans3-latin.woff2') format('woff2');
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
@@ -99,6 +99,11 @@
   }
 
   .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal.reveal-pending {
     opacity: 0;
     transform: translateY(16px);
     transition:
@@ -117,7 +122,8 @@
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .reveal,
+  .reveal.reveal-pending {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

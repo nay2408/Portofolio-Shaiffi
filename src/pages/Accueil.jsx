@@ -462,15 +462,29 @@ function Portfolio() {
     const elements = Array.from(document.querySelectorAll('.reveal'));
     if (!elements.length) return undefined;
 
-    if (typeof IntersectionObserver === 'undefined') {
-      elements.forEach((element) => element.classList.add('is-visible'));
+    const reducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (typeof IntersectionObserver === 'undefined' || reducedMotion) {
+      elements.forEach((element) => {
+        element.classList.remove('reveal-pending');
+        element.classList.add('is-visible');
+      });
       return undefined;
     }
+
+    elements.forEach((element) => {
+      if (!element.classList.contains('is-visible')) {
+        element.classList.add('reveal-pending');
+      }
+    });
 
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            entry.target.classList.remove('reveal-pending');
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
           }
@@ -512,6 +526,12 @@ function Portfolio() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-surface-page font-sans text-white antialiased">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-accent"
+      >
+        {t.nav.skipToContent}
+      </a>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           isScrolled || menuOpen
@@ -587,7 +607,7 @@ function Portfolio() {
         )}
       </header>
 
-      <main className="relative z-10">
+      <main id="main-content" className="relative z-10">
         <section id="home" className="flex min-h-screen items-center pt-16">
           <div className="mx-auto w-full max-w-6xl px-6 py-8 sm:py-16 lg:py-20">
             <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
@@ -667,6 +687,8 @@ function Portfolio() {
                 <div className="rounded-2xl border border-accent/70 bg-surface-card p-2">
                   <img
                     src="/portrait-affiche.webp"
+                    srcSet="/portrait-affiche-360.webp 360w, /portrait-affiche.webp 602w"
+                    sizes="(min-width: 1024px) 368px, calc(100vw - 48px)"
                     alt="NAY Shaiffi"
                     width="602"
                     height="752"

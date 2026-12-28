@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Réflexe testeur — fiche à utiliser sur chaque site</title>
+<style>
+  @font-face { font-family: 'Bricolage Grotesque'; src: url('../public/fonts/BricolageGrotesque-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: 'Source Sans 3'; src: url('../public/fonts/SourceSans3-VariableFont_wght.ttf') format('truetype'); font-weight: 200 900; font-display: swap; }
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #F7F8FA; color: #151A23; font-family: 'Source Sans 3', 'Segoe UI', Arial, sans-serif; }
+  .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; padding: 11mm 12mm 9mm; background: #F7F8FA; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(21,26,35,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(21,26,35,0.035) 1px, transparent 1px); background-size: 13mm 13mm; pointer-events: none; }
+  .content { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; }
+  header.hero { background: #151A23; color: #F7F8FA; border-radius: 4mm; padding: 5.5mm 6mm 5mm; display: flex; align-items: flex-start; justify-content: space-between; gap: 6mm; border: 0.45mm solid #2447D8; }
+  .kicker { font-size: 7.4pt; letter-spacing: 1.3pt; text-transform: uppercase; color: #7C9BFF; font-weight: 700; }
+  h1 { font-family: 'Bricolage Grotesque', Arial, sans-serif; font-size: 24pt; line-height: 1.02; letter-spacing: -0.3pt; margin: 1.6mm 0 0; color: #F7F8FA; }
+  .hero p { margin: 2.2mm 0 0; font-size: 9.2pt; line-height: 1.35; color: #C9D0DC; max-width: 120mm; }
+  .badge { flex: 0 0 auto; background: #2447D8; color: #F7F8FA; border-radius: 9mm; padding: 1.4mm 4mm; font-size: 8pt; font-weight: 700; letter-spacing: 0.4pt; white-space: nowrap; margin-top: 1mm; }
+  .rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2mm; margin-top: 3mm; }
+  .rule { background: #fff; border: 0.3mm solid #D9DEE7; border-radius: 2.2mm; padding: 2mm 2.4mm; font-size: 7.8pt; line-height: 1.26; color: #525B6B; }
+  .rule b { display: block; color: #151A23; font-size: 8.4pt; margin-bottom: 0.5mm; }
+  .rule .ico { color: #2447D8; font-weight: 800; margin-right: 0.8mm; }
+  h2 { font-family: 'Bricolage Grotesque', Arial, sans-serif; font-size: 13pt; letter-spacing: -0.1pt; margin: 0 0 2mm; color: #151A23; display: flex; align-items: center; gap: 2mm; }
+  h2 .bar { width: 4mm; height: 4mm; border-radius: 50%; background: #2447D8; display: inline-block; }
+  .section { margin-top: 4.2mm; }
+  .scan { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 3mm; }
+  .step { display: grid; grid-template-columns: 7mm 1fr; gap: 1.8mm; align-items: start; background: #fff; border: 0.3mm solid #D9DEE7; border-radius: 2.2mm; padding: 2mm 2.4mm; }
+  .step .n { width: 6.2mm; height: 6.2mm; border-radius: 50%; background: #151A23; color: #F7F8FA; font-family: 'Bricolage Grotesque', Arial, sans-serif; font-size: 8.5pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .step h3 { font-family: 'Bricolage Grotesque', Arial, sans-serif; font-size: 9pt; margin: 0 0 0.6mm; color: #151A23; }
+  .step p { margin: 0; font-size: 7.6pt; line-height: 1.28; color: #525B6B; }
+  .step strong { color: #151A23; }
+  .triage { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; }
+  .verdict { position: relative; background: #fff; border: 0.3mm solid #D9DEE7; border-radius: 2.5mm; padding: 2.4mm 2.8mm 2.4mm 4.2mm; overflow: hidden; }
+  .verdict::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1.6mm; background: var(--c); }
+  .verdict h3 { font-family: 'Bricolage Grotesque', Arial, sans-serif; font-size: 10pt; margin: 0 0 1mm; color: var(--c); }
+  .verdict .sub { font-size: 7.7pt; line-height: 1.28; color: #525B6B; margin: 0; }
+  .verdict .ex { margin-top: 1.3mm; padding: 1.1mm 1.8mm; background: #F1F4F9; border-radius: 1.3mm; font-size: 7.4pt; line-height: 1.25; color: #151A23; }
+  .verdict .ex b { color: var(--c); }
+  .v-ok { --c: #137A52; }
+  .v-obs { --c: #8A6A00; }
+  .v-conf { --c: #2447D8; }
+  .v-bug { --c: #B42318; }
+  .note { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3mm; margin-top: 4mm; }
+  .box { background: #151A23; color: #F7F8FA; border-radius: 3mm; padding: 3.4mm 4mm; }
+  .box h2 { color: #F7F8FA; margin-bottom: 2mm; font-size: 11.5pt; }
+  .box h2 .bar { background: #7C9BFF; }
+  .formline { display: grid; grid-template-columns: 31mm 1fr; gap: 1.4mm 3mm; font-size: 8.2pt; line-height: 1.3; color: #C9D0DC; }
+  .formline b { color: #F7F8FA; }
+  .box.light { background: #fff; color: #151A23; border: 0.3mm solid #D9DEE7; }
+  .box.light h2 { color: #151A23; }
+  .box.light h2 .bar { background: #2447D8; }
+  .box.light p { font-size: 7.9pt; line-height: 1.32; color: #525B6B; margin: 0 0 1.2mm; }
+  .box.light strong { color: #151A23; }
+  .filename { font-family: 'Source Sans 3', monospace; color: #2447D8; font-weight: 650; font-size: 7.8pt; }
+  .golden { margin-top: auto; padding-top: 3mm; display: flex; align-items: center; justify-content: space-between; gap: 4mm; }
+  .golden .quote { background: #EEF2FF; border-left: 1.2mm solid #2447D8; border-radius: 0 2mm 2mm 0; padding: 2mm 3mm; font-family: 'Bricolage Grotesque', Arial, sans-serif; font-size: 9.6pt; color: #151A23; }
+  .golden .quote b { color: #2447D8; }
+  .golden .sign { font-size: 6.9pt; color: #8A93A3; letter-spacing: 0.4pt; text-align: right; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="grid"></div>
+  <div class="content">
+    <header class="hero">
+      <div>
+        <div class="kicker">Méthode du testeur · à garder sous les yeux</div>
+        <h1>Réflexe testeur<br/>à chaque site que j’ouvre</h1>
+        <p>Je compare toujours ce que je vois (observé) à une source fiable (CDC, cas de test, règle confirmée). Je ne conclus pas sans preuve, et je ne confonds jamais observation et bug.</p>
+      </div>
+      <div class="badge">7 temps · 4 verdicts</div>
+    </header>
+
+    <div class="rules">
+      <div class="rule"><b><span class="ico">1</span>Lecture seule d’abord</b>Pas de réservation, paiement, envoi de formulaire ni connexion admin sans accord.</div>
+      <div class="rule"><b><span class="ico">2</span>Pas de données réelles</b>Jamais de vraie donnée client. Données de test préfixées <strong>QA_ / QA-</strong> uniquement.</div>
+      <div class="rule"><b><span class="ico">3</span>Lire avant de cliquer</b>Vérifier <strong>CDC + cas de test + bugs connus</strong> pour savoir ce qui est attendu.</div>
+      <div class="rule"><b><span class="ico">4</span>Preuve + 2 fois</b>Je rejoue 2 fois avant de confirmer. Une capture seule ne prouve pas un clic.</div>
+    </div>
+
+    <section class="section">
+      <h2><span class="bar"></span>Le scan en 7 temps (2 min par écran)</h2>
+      <div class="scan">
+        <div class="step"><div class="n">1</div><div><h3>Chargement &amp; onglet</h3><p>Page chargée ? Titre d’onglet exact ? Pas de page blanche ni d’erreur visible.</p></div></div>
+        <div class="step"><div class="n">2</div><div><h3>Header &amp; menu</h3><p>Logo, coordonnées, langues, <strong>ordre exact du menu</strong>, bouton <strong>Réserver</strong>. Cohérent avec le footer ?</p></div></div>
+        <div class="step"><div class="n">3</div><div><h3>Hero</h3><p>Image chargée ? Titre et accroche exacts ? 2 CTA lisibles et contrastés ?</p></div></div>
+        <div class="step"><div class="n">4</div><div><h3>Recherche / formulaires</h3><p>Champs présents, valeurs par défaut, bouton exact, labels, validation. Écart avec le CDC ?</p></div></div>
+        <div class="step"><div class="n">5</div><div><h3>Sections (scroll)</h3><p>Textes exacts (accents, casse), images chargées, cartes complètes, aucun texte tronqué, états vides clairs.</p></div></div>
+        <div class="step"><div class="n">6</div><div><h3>Footer</h3><p>Blocs attendus présents, liens valides (pas de 404), téléphone/email cohérents, mentions et copyright.</p></div></div>
+        <div class="step"><div class="n">7</div><div><h3>Comportements</h3><p>Liens du menu, langues FR/EN/MG, <strong>mobile 390 px</strong> (menu ☰, pas de scroll horizontal), rechargement.</p></div></div>
+        <div class="step"><div class="n">?</div><div><h3>À chaque zone, 4 questions</h3><p><strong>Texte exact ? Cohérent ? Complet ? Limites ?</strong> (vide, date inversée, double clic, 390 px).</p></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="bar"></span>Je trie ce que je vois : 4 verdicts</h2>
+      <div class="triage">
+        <div class="verdict v-ok">
+          <h3>✅ OK — conforme</h3>
+          <p class="sub">Le comportement correspond à l’attendu (CDC / cas de test / règle). Je note OK + preuve. Je ne crée aucun bug.</p>
+          <div class="ex"><b>Ex. Lukassa :</b> « Confidentialité » → <strong>/politique-de-confidentialite</strong> (CDC WEB-75).</div>
+        </div>
+        <div class="verdict v-obs">
+          <h3>👁 Observation — pas un bug</h3>
+          <p class="sub">Comportement voulu, redondance ou choix de design non interdit par le CDC. Je le note comme observation / à trancher PO.</p>
+          <div class="ex"><b>Ex. Lukassa :</b> deux boutons « Réserver » dans le footer ; 4 colonnes visuelles pour 6 blocs.</div>
+        </div>
+        <div class="verdict v-conf">
+          <h3>❓ À confirmer — règle incertaine</h3>
+          <p class="sub">Écart visible, mais règle absente du CDC, liée aux données/staging ou attendu non fixé. Je demande au PO/dev avant de qualifier.</p>
+          <div class="ex"><b>Ex. Lukassa :</b> recherche « Réserver » sans résultats (lié <strong>Chambres-02 / #2241</strong>) ; contraste AA non fixé au CDC.</div>
+        </div>
+        <div class="verdict v-bug">
+          <h3>🐞 Bug confirmé</h3>
+          <p class="sub">Écart <strong>reproductible 2×</strong> par rapport à un attendu clair + preuve. 1 bug = 1 fiche, ID par module (<strong>Accueil-03</strong>, pas de doublon d’un bug connu).</p>
+          <div class="ex"><b>Ex. Lukassa :</b> <strong>Accueil-01</strong> — menu mobile ne s’ouvre pas.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="note">
+      <div class="box">
+        <h2><span class="bar"></span>Ma note pour chaque zone</h2>
+        <div class="formline">
+          <b>Zone :</b><span>ex. Footer &gt; copyright</span>
+          <b>Observé :</b><span>le texte exact / comportement exact, sans interprétation</span>
+          <b>Attendu :</b><span>source : CDC §…, TC-…, règle confirmée, ou « à confirmer »</span>
+          <b>Statut :</b><span>OK / Observation / À confirmer / Bug confirmé / Non exécuté</span>
+          <b>Preuve :</b><span class="filename">ID_e&lt;étape&gt;_&lt;OK|KO&gt;.png</span>
+        </div>
+      </div>
+      <div class="box light">
+        <h2><span class="bar"></span>Avant de créer un ID</h2>
+        <p><strong>1.</strong> Ouvrir le registre des bugs connus et vérifier si le défaut existe déjà.</p>
+        <p><strong>2.</strong> Numéroter <strong>par module</strong> et ne jamais réutiliser un ID.</p>
+        <p><strong>3.</strong> Règle non confirmée = <strong>À confirmer</strong>, jamais « Confirmé ».</p>
+        <p><strong>4.</strong> Un test non exécuté = <strong>Non exécuté</strong>, jamais « OK ».</p>
+        <p><strong>5.</strong> Environnement noté : prod lecture seule / local / staging.</p>
+      </div>
+    </div>
+
+    <div class="golden">
+      <div class="quote">« Je ne dis pas <b>j’aime pas = bug</b>. Je dis : <b>observé</b> ≠ <b>attendu</b>, preuve à l’appui. »</div>
+      <div class="sign">FICHE RÉFLEXE TESTEUR · FR<br/>v1 — 2026-12-21</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

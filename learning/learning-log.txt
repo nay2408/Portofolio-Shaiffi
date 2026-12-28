@@ -1,0 +1,44 @@
+LEARNING LOG QA — VERSION TEXTE SIMPLE
+(10 à 15 lignes max par jour, avec tes propres mots)
+
+
+========================================
+JOUR 1 — FONDAMENTAUX DE LA CONCEPTION DE TESTS
+========================================
+
+Date / temps passé :
+Objectif du jour : comprendre partition d’équivalence, valeurs limites et cas négatifs.
+
+CE QUE J'AI APPRIS (3 à 5 puces, avec mes mots) :
+-
+-
+-
+-
+
+EXEMPLE CONCRET / ANALOGIE :
+
+
+EXERCICE RÉALISÉ : 6 cas de test pour la page Login de Practice Software Testing.
+
+RÉSULTAT / OBSERVATIONS :
+
+
+DIFFICULTÉ OU DOUTE :
+
+
+QUESTION POUR LE TUTEUR :
+
+
+PROCHAINE ACTION :
+
+
+----------------------------------------
+MES 6 CAS DE TEST LOGIN
+----------------------------------------
+ID | Titre | Données | Étapes | Résultat attendu | Statut | Observé
+L1 | Login valide | practice / SuperSecretPassword! | Ouvrir login, saisir, cliquer Login | Accès zone sécurisée | À exécuter |
+L2 | Password invalide | practice / mauvais | Même parcours | Message d'erreur, pas d'accès | À exécuter |
+L3 | Username invalide | inconnu / SuperSecretPassword! | Même parcours | Message d'erreur, pas d'accès | À exécuter |
+L4 | Champs vides | vide / vide | Cliquer Login sans rien saisir | Message de validation, pas d'accès | À exécuter |
+L5 | Espaces avant/après | " practice " / SuperSecretPassword! | Même parcours | Comportement à observer et documenter | À exécuter |
+L6 | Mauvaise casse | Practice / SuperSecretPassword! | Même parcours | Message d'erreur, pas d'accès | À exécuter |
